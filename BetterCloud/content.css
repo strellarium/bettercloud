@@ -1,0 +1,270 @@
+/* ================= One set of tokens for ALL of BetterCloud's own UI =================
+   Every panel, menu, switch, label and toast uses these, so they can't drift apart.
+   Dark is the default; light and the 2018 look (classic.css palette) override. */
+html {
+  --u-bg: #121212; --u-ink: #fff; --u-sub: #999; --u-line: rgba(255,255,255,.15); --u-hover: #303030;
+  --u-field: #262626; --u-field-hover: #303030; --u-track: rgba(255,255,255,.22);
+  --u-on: #fff; --u-on-ink: #121212; --u-chip: #303030; --u-chip-ink: #fff;
+  --u-acc: #f50; --u-r: 6px; --u-w: 600; --u-font: inherit; --u-knob: 9px; --u-rule: 1px;
+  --u-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+html.bc-mode-light {
+  --u-bg: #fff; --u-ink: #121212; --u-sub: #666; --u-line: rgba(0,0,0,.15); --u-hover: #f2f2f2;
+  --u-field: #f2f2f2; --u-field-hover: #e8e8e8; --u-track: rgba(0,0,0,.2);
+  --u-on: #121212; --u-on-ink: #fff; --u-chip: #e5e5e5; --u-chip-ink: #333; --u-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+/* 2018 look: 3px corners, outlined boxes, regular weight, no divider lines */
+html.scfx-classic {
+  --u-bg: var(--c-card); --u-ink: var(--c-ink); --u-sub: var(--c-sub); --u-line: var(--c-line); --u-hover: var(--c-raise);
+  --u-field: transparent; --u-field-hover: var(--c-hover); --u-track: var(--c-track);
+  --u-on: var(--c-orange); --u-on-ink: #fff; --u-chip: var(--c-tag); --u-chip-ink: var(--c-tag-ink);
+  --u-r: 3px; --u-w: 400; --u-font: var(--c-font); --u-knob: 3px; --u-rule: 0px;
+  --u-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+/* ================= BetterCloud: player-bar button ================= */
+.bc-ctl { position: relative; display: flex; align-items: center; margin-left: 4px; }
+.bc-ctl .bc-ctl-btn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0 !important; }
+.bc-ctl .bc-ctl-btn svg { display: block; }
+.bc-ctl.bc-active .bc-ctl-btn { color: var(--bc-accent, #f50) !important; }
+.bc-ctl .bc-ctl-badge {
+  margin-left: 4px; font-size: 11px; font-weight: var(--u-w); line-height: 1; color: var(--bc-accent, #f50);
+  font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
+}
+
+/* ================= BetterCloud: sound popover ================= */
+#bc-pop {
+  --p-bg: var(--u-bg); --p-ink: var(--u-ink); --p-sub: var(--u-sub); --p-line: var(--u-line);
+  --p-field: var(--u-field); --p-field-hover: var(--u-field-hover); --p-on-bg: var(--u-on); --p-on-ink: var(--u-on-ink);
+  --p-acc: var(--u-acc); --p-track: var(--u-track);
+  --p-r: var(--u-r); --p-rc: var(--u-r); --p-ctl-h: 28px; --p-gap: 12px; --p-pad: 16px;
+  --p-font: var(--u-font); --p-weight: var(--u-w);
+  position: fixed; z-index: 2147483000; width: 320px; max-height: calc(100vh - 120px); overflow: auto;
+  box-sizing: border-box; padding: var(--p-pad);
+  background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--p-line); border-radius: var(--p-r);
+  box-shadow: var(--u-shadow);
+  font-family: var(--p-font); font-size: 13px; line-height: 18px; text-align: left; scrollbar-width: thin; scrollbar-color: var(--u-track) transparent;
+}
+html.scfx-classic #bc-pop :is(.bc-btn, .bc-seg-btn) { box-shadow: inset 0 0 0 1px var(--p-line); }
+#bc-pop[hidden] { display: none; }
+#bc-pop *, #bc-pop *::before, #bc-pop *::after { box-sizing: border-box; }
+#bc-pop button { font: inherit; color: inherit; cursor: pointer; }
+#bc-pop :focus-visible { outline: 2px solid var(--p-acc); outline-offset: 2px; }
+
+/* header */
+#bc-pop .bc-head { display: flex; align-items: center; justify-content: space-between; height: 24px; margin-bottom: var(--p-gap); }
+#bc-pop h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--p-weight); }
+#bc-pop .bc-link { border: 0; padding: 0; background: none; font-size: 12px; font-weight: var(--p-weight); color: var(--p-sub); }
+#bc-pop .bc-link:hover { color: var(--p-ink); }
+
+/* tabs: one segmented control, equal widths */
+#bc-pop .bc-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; margin-bottom: var(--p-pad);
+  background: var(--p-field); border-radius: var(--p-rc);
+}
+html.scfx-classic #bc-pop .bc-tabs { background: transparent; box-shadow: inset 0 0 0 1px var(--p-line); }
+#bc-pop .bc-tabs button {
+  position: relative; height: 28px; border: 0; border-radius: calc(var(--p-rc) - 2px); background: transparent;
+  font-size: 13px; font-weight: var(--p-weight); color: var(--p-sub);
+}
+#bc-pop .bc-tabs button:hover { color: var(--p-ink); }
+#bc-pop .bc-tabs button.on { background: var(--p-on-bg); color: var(--p-on-ink); }
+#bc-pop .bc-tabs button.dot::after {
+  content: ""; position: absolute; top: 6px; right: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--p-acc);
+}
+#bc-pop .bc-tabs button.on.dot::after { background: currentColor; }
+
+/* panels: everything on one vertical rhythm */
+#bc-pop .bc-panel { display: grid; gap: var(--p-gap); }
+#bc-pop .bc-panel[hidden] { display: none; }
+#bc-pop .bc-readout { display: flex; align-items: baseline; justify-content: space-between; }
+#bc-pop .bc-readout b { font-size: 26px; line-height: 30px; font-weight: var(--p-weight); font-variant-numeric: tabular-nums; }
+#bc-pop .bc-readout span { font-size: 12px; color: var(--p-sub); }
+#bc-pop .bc-field { display: grid; gap: 4px; }
+#bc-pop .bc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+#bc-pop .bc-row label { font-weight: var(--p-weight); }
+#bc-pop .bc-row output { font-size: 12px; color: var(--p-sub); font-variant-numeric: tabular-nums; }
+
+/* horizontal sliders (SoundCloud timeline style) */
+#bc-pop input[type="range"] { border: 0 !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+#bc-pop .bc-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 16px; margin: 0; background: transparent; cursor: pointer; }
+#bc-pop .bc-range::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, var(--p-acc) 0 var(--p, 0%), var(--p-track) var(--p, 0%) 100%);
+}
+#bc-pop .bc-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%;
+  background: var(--p-bg); border: 2px solid var(--p-acc);
+}
+#bc-pop .bc-range::-moz-range-track { height: 2px; background: var(--p-track); }
+#bc-pop .bc-range::-moz-range-progress { height: 2px; background: var(--p-acc); }
+#bc-pop .bc-range::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--p-bg); border: 2px solid var(--p-acc); }
+
+/* buttons & segmented choices: all the same height, equal columns */
+#bc-pop :is(.bc-btn, .bc-seg-btn) {
+  height: var(--p-ctl-h); padding: 0 2px; border: 0; border-radius: var(--p-rc);
+  background: var(--p-field); font-size: 12px; font-weight: var(--p-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+#bc-pop :is(.bc-btn, .bc-seg-btn):hover { background: var(--p-field-hover); }
+#bc-pop .bc-seg-btn.on { background: var(--p-on-bg); color: var(--p-on-ink); box-shadow: none; }
+#bc-pop .bc-btn.on { color: var(--p-acc); }
+#bc-pop .bc-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#bc-pop .bc-seg-3 { grid-template-columns: repeat(3, 1fr); }
+#bc-pop .bc-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+/* switches */
+#bc-pop .bc-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; cursor: pointer; }
+#bc-pop .bc-switch-text { display: grid; font-weight: var(--p-weight); }
+#bc-pop .bc-switch small { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--p-sub); }
+#bc-pop .bc-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+#bc-pop .bc-switch i { flex: none; position: relative; width: 30px; height: 18px; border-radius: var(--u-knob); background: var(--p-track); transition: background .15s; }
+#bc-pop .bc-switch i::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: calc(var(--u-knob) - 1px);
+  background: #fff; transition: transform .15s;
+}
+#bc-pop .bc-switch input:checked + i { background: var(--p-acc); }
+#bc-pop .bc-switch input:checked + i::after { transform: translateX(12px); }
+#bc-pop .bc-switch input:focus-visible + i { outline: 2px solid var(--p-acc); outline-offset: 2px; }
+
+/* EQ: 7 equal columns of vertical sliders */
+#bc-pop .bc-eq { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 4px 0 0; }
+#bc-pop .bc-eq-band { display: grid; justify-items: center; gap: 6px; }
+#bc-pop .bc-eq-val { font-size: 11px; line-height: 14px; font-weight: var(--p-weight); color: var(--p-sub); font-variant-numeric: tabular-nums; }
+#bc-pop .bc-eq-hz { font-size: 11px; line-height: 14px; color: var(--p-sub); }
+#bc-pop .bc-vrange {
+  -webkit-appearance: none; appearance: none; writing-mode: vertical-lr; direction: rtl;
+  width: 16px; height: 110px; margin: 0; background: transparent; cursor: pointer;
+}
+#bc-pop .bc-vrange::-webkit-slider-runnable-track {
+  width: 2px; height: 100%; border-radius: 1px;
+  background: linear-gradient(to top, var(--p-track) 0 var(--lo, 50%), var(--p-acc) var(--lo, 50%) var(--hi, 50%), var(--p-track) var(--hi, 50%) 100%);
+}
+#bc-pop .bc-vrange::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; margin-left: -5px; border-radius: 50%;
+  background: var(--p-bg); border: 2px solid var(--p-acc);
+}
+
+/* footer */
+#bc-pop .bc-foot {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: var(--p-pad); padding-top: var(--p-gap);
+  border-top: var(--u-rule) solid var(--p-line);
+}
+#bc-pop .bc-keys { margin: 10px 0 0; font-size: 11px; line-height: 16px; color: var(--p-sub); text-align: center; }
+#bc-pop kbd {
+  display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 3px; background: var(--p-field);
+  box-shadow: inset 0 0 0 1px var(--p-line); font: 400 10px/16px ui-monospace, monospace; color: var(--p-ink); text-align: center;
+}
+
+/* ================= In-page "Shuffle all" ================= */
+#scfx-shufbar {
+  display: flex; align-items: center; gap: var(--c-gap, 8px); flex-wrap: wrap; margin: 0 0 16px;
+  font-family: var(--u-font); font-size: 14px; line-height: 20px;
+}
+#scfx-shufbar button { font-family: inherit; }
+#scfx-shufbar .scfx-shuf { display: inline-flex !important; align-items: center; gap: 6px; }
+#scfx-shufbar .scfx-shuf svg { display: block; flex: none; }
+#scfx-shufbar .scfx-shuf b { font-weight: inherit; }
+/* sitting in SoundCloud's own spot next to "View": no extra margins */
+#scfx-shufbar.scfx-inline { display: inline-flex; margin: 0 8px 0 0; vertical-align: middle; flex-wrap: nowrap; }
+#scfx-shufbar.scfx-inline .scfx-live { flex: none; }
+#scfx-shufbar.scfx-inline .scfx-now { max-width: 220px; }
+#scfx-shufbar.scfx-loading .scfx-shuf { opacity: .7; cursor: progress; }
+#scfx-shufbar .scfx-live { display: none; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+#scfx-shufbar.scfx-on .scfx-shuf { display: none !important; }
+#scfx-shufbar.scfx-on .scfx-live { display: flex; }
+#scfx-shufbar .scfx-now { display: grid; min-width: 0; flex: 1; }
+#scfx-shufbar .scfx-count { font-size: 12px; line-height: 16px; font-weight: var(--u-w); color: var(--u-acc); }
+#scfx-shufbar .scfx-track { font-weight: var(--u-w); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#scfx-shufbar .scfx-ctrls { display: flex; gap: 6px; }
+#scfx-shufbar .scfx-ic { display: grid !important; place-items: center; padding: 0 !important; width: 32px; height: 32px; }
+#scfx-shufbar .scfx-ic:disabled { opacity: .4; }
+#scfx-shufbar .scfx-status { margin-left: 7px; font-size: 12px; font-weight: 400; color: var(--u-sub); }
+#scfx-shufbar .scfx-status:empty { display: none; }
+
+/* ---------- Lite mode: less work for the browser ---------- */
+/* No animations or transitions anywhere on the page (panel included). */
+html.scfx-lite *,
+html.scfx-lite *::before,
+html.scfx-lite *::after {
+  /* near-instant instead of "none": SoundCloud waits for these to finish before sizing
+     panels (e.g. the Messages reply box above the player bar), so they must still end */
+  animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+/* Skip layout/paint for off-screen list rows; big win on long likes/playlists. */
+/* Track rows only — never conversations, where SoundCloud measures the thread to place the reply box. */
+html.scfx-lite:not([data-bc-page="messages"]) .soundList__item {
+  content-visibility: auto; contain-intrinsic-size: auto 160px;
+}
+html.scfx-lite:not([data-bc-page="messages"]) .trackList__item { content-visibility: auto; contain-intrinsic-size: auto 40px; }
+/* Drop decorative blur layers, which are expensive to repaint. */
+html.scfx-lite .backgroundGradient__buffer,
+html.scfx-lite .fullHero__background,
+html.scfx-lite [class*="blurred"] { filter: none !important; backdrop-filter: none !important; }
+/* Hide promoted tracks, upsell banners and sidebar recommendations. */
+html.scfx-lite .soundList__item:has(.sc-promoted-icon, .soundContext__promoted),
+html.scfx-lite .sidebarModule.webiEmbeddedModule,
+html.scfx-lite .sidebarModule.mobileApps,
+html.scfx-lite .sidebarModule.whoToFollowModule,
+html.scfx-lite .sidebarModule.relatedSoundsModule,
+html.scfx-lite .announcements,
+html.scfx-lite .header__upsellWrapper,
+html.scfx-lite .stationsModule { display: none !important; }
+
+/* ---------- Messages: keep the Send button clear of the player bar ---------- */
+html[data-bc-page="messages"] body { padding-bottom: 72px !important; }
+html[data-bc-page="messages"] .conversation__form,
+html[data-bc-page="messages"] [class*="conversation"] form,
+html[data-bc-page="messages"] [class*="messageForm"] { margin-bottom: 24px !important; }
+
+/* Lite mode: drop the heaviest extras */
+/* comment avatars along waveforms (dozens of images + pop-up timers per track) */
+html.scfx-lite :is([class*="waveformComments"], .commentPlaceholder, .waveform__layer.waveformComments) { display: none !important; }
+/* ad slots and sponsored banners */
+html.scfx-lite :is(.bannerAd, .adContainer, [id^="google_ads"], [class*="sponsoredBanner"], iframe[src*="doubleclick"], iframe[src*="googlesyndication"]) { display: none !important; }
+
+/* Shuffle Play in the profile toolbar (next to Station / Share / Edit) */
+/* SoundCloud floats these toolbar buttons left; float ours too so it comes first */
+#scfx-shufbar.scfx-toolbar { float: left; display: flex; align-items: center; margin: 0 8px 0 0; }
+#scfx-shufbar.scfx-toolbar .scfx-shuf { gap: 6px; }
+#scfx-shufbar.scfx-toolbar .scfx-status:empty { display: none; }
+#scfx-shufbar.scfx-toolbar .scfx-now { max-width: 180px; }
+
+/* ---------- Key · Camelot · BPM · Hz tag next to the upload date ---------- */
+.bc-kd {
+  display: inline-block; margin: 0 6px 0 0; padding: 0 7px; border-radius: 9px;
+  font-size: 11px; line-height: 18px; font-weight: var(--u-w); white-space: nowrap; vertical-align: middle;
+  color: var(--u-chip-ink); background: var(--u-chip); font-variant-numeric: tabular-nums;
+}
+.bc-kd.bc-kd-busy { font-weight: 400; opacity: .8; }
+/* on its own line above the date, on the same right edge as the date and tag */
+.fullHero__info > .bc-kd, .sound .bc-kd { display: table; margin: 0 0 6px auto; }
+.sound .bc-kd { margin-bottom: 3px; }
+html:not(.scfx-classic) .fullHero__info > .bc-kd { background: rgba(0,0,0,.65); color: #fff; }
+
+/* key · BPM · Hz in the player bar, right of the queue button; lines match the artist / title rows */
+.bc-kd-bar {
+  flex: none; width: 96px; margin-left: 16px;
+  font-size: 11px; line-height: 17px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: var(--u-sub); font-weight: var(--u-w);
+}
+.bc-kd-bar span { display: block; }
+.bc-kd-bar span:first-child { color: var(--u-ink); }
+
+/* Likes: "Play in order…" menu and "Customize" next to Shuffle Play */
+#scfx-shufbar :is(.scfx-sort, .scfx-mix) { display: none; }
+#scfx-shufbar.scfx-likes .scfx-mix { display: inline-block; }
+#scfx-shufbar.scfx-likes .scfx-sort {
+  display: inline-block !important; cursor: pointer;
+  -webkit-appearance: none; appearance: none; padding-right: 26px !important; max-width: 170px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 13px) 55%, calc(100% - 9px) 55%; background-size: 4px 4px; background-repeat: no-repeat;
+}
+#scfx-shufbar .scfx-sort option { color: #222; background: #fff; }
+#scfx-shufbar.scfx-likes.scfx-inline { flex-wrap: wrap; row-gap: 6px; }
+.bc-toast {
+  position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 9999;
+  background: var(--u-acc); color: #fff; font: var(--u-w) 14px/20px var(--c-font, sans-serif); padding: 8px 14px; border-radius: var(--u-r);
+  box-shadow: var(--u-shadow);
+}

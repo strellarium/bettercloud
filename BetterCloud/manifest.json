@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "BetterCloud",
+  "version": "1.15.3",
+  "description": "A better SoundCloud: speed & pitch, effects, true shuffle, account switching, artist-approved downloads, a faster page and a classic dark look.",
+  "permissions": [
+    "storage",
+    "cookies",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://soundcloud.com/*",
+    "https://*.soundcloud.com/*",
+    "https://*.sndcdn.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_title": "BetterCloud"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://soundcloud.com/*"
+      ],
+      "js": [
+        "page-hook.js",
+        "ai-detect.js",
+        "ai-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://soundcloud.com/*"
+      ],
+      "js": [
+        "theme.js"
+      ],
+      "css": [
+        "theme.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://soundcloud.com/*"
+      ],
+      "js": [
+        "content.js",
+        "likes.js",
+        "ai-detect.js",
+        "extras.js",
+        "accounts.js",
+        "download.js",
+        "keybpm.js"
+      ],
+      "css": [
+        "content.css",
+        "fonts.css",
+        "classic.css",
+        "likes.css",
+        "extras.css",
+        "accounts.css",
+        "download.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff2"],
+      "matches": ["https://soundcloud.com/*"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

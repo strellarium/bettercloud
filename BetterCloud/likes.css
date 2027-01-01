@@ -1,0 +1,54 @@
+/* ---------- "Customize likes" panel (same tokens as every other BetterCloud panel) ---------- */
+#bc-mix {
+  position: absolute; z-index: 99; width: 400px; box-sizing: border-box; padding: 16px;
+  background: var(--u-bg); color: var(--u-ink); border: 1px solid var(--u-line); border-radius: var(--u-r); box-shadow: var(--u-shadow);
+  font-family: var(--u-font); font-size: 13px; line-height: 18px; text-align: left;
+}
+#bc-mix[hidden] { display: none; }
+#bc-mix *, #bc-mix *::before { box-sizing: border-box; }
+#bc-mix :is(button, input, select) { font: inherit; color: inherit; }
+#bc-mix :focus-visible { outline: 2px solid var(--u-acc); outline-offset: 1px; }
+
+#bc-mix .bc-mix-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#bc-mix h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--u-w); }
+#bc-mix .bc-mix-link { padding: 0; border: 0; background: none; font-size: 12px; color: var(--u-sub); cursor: pointer; }
+#bc-mix .bc-mix-link:hover { color: var(--u-ink); }
+#bc-mix .bc-mix-link[hidden] { display: none; }
+
+#bc-mix .bc-mix-wait { opacity: .4; }
+#bc-mix .bc-mix-field { display: grid; gap: 4px; min-width: 0; }
+#bc-mix .bc-mix-field > span { font-size: 12px; color: var(--u-sub); }
+#bc-mix .bc-mix-line { display: flex; gap: 6px; }
+#bc-mix .bc-mix-line em { flex: 1; font-style: normal; color: var(--u-ink); }
+#bc-mix .bc-mix-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 8px; margin-top: 16px; }
+#bc-mix .bc-mix-grid > :first-child { grid-column: span 2; }
+
+#bc-mix :is(select, .bc-mix-find) {
+  width: 100%; height: 28px; margin: 0; padding: 0 8px; border: 1px solid var(--u-line); border-radius: var(--u-r); background-color: var(--u-field);
+}
+#bc-mix select {
+  -webkit-appearance: none; appearance: none; padding-right: 24px; text-overflow: ellipsis; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 13px) 55%, calc(100% - 9px) 55%; background-size: 4px 4px; background-repeat: no-repeat;
+}
+#bc-mix option { color: #222; background: #fff; }
+#bc-mix .bc-mix-find::placeholder { color: var(--u-sub); opacity: 1; }
+
+#bc-mix .bc-mix-list { height: 140px; margin: 8px -8px 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--u-track) transparent; }
+#bc-mix .bc-mix-artist { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border-radius: var(--u-r); cursor: pointer; }
+#bc-mix .bc-mix-artist:hover { background: var(--u-hover); }
+#bc-mix .bc-mix-artist span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#bc-mix .bc-mix-artist small { font-size: 12px; color: var(--u-sub); font-variant-numeric: tabular-nums; }
+#bc-mix .bc-mix-artist input {
+  -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 16px; height: 16px; margin: 0; padding: 0;
+  border: 1px solid var(--u-sub); border-radius: 3px; background: transparent; cursor: pointer;
+}
+#bc-mix .bc-mix-artist input:checked { background: var(--u-acc); border-color: var(--u-acc); }
+#bc-mix .bc-mix-artist input:checked::before { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#bc-mix .bc-mix-list p { margin: 0; padding: 6px 8px; font-size: 12px; color: var(--u-sub); }
+
+#bc-mix .bc-mix-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+#bc-mix .bc-mix-count { font-size: 12px; color: var(--u-sub); }
+#bc-mix .bc-mix-play { flex: none; height: 28px; padding: 0 14px; border: 0; border-radius: var(--u-r); background: var(--u-acc); color: #fff; font-weight: var(--u-w); cursor: pointer; }
+#bc-mix .bc-mix-play:hover { background: #f30; }
+#bc-mix .bc-mix-play:disabled { opacity: .4; cursor: default; }

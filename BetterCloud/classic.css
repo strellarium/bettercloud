@@ -1,0 +1,291 @@
+/* =====================================================================
+   BetterCloud — "2018 look".  Active when <html> has .scfx-classic.
+
+   How it works, top to bottom:
+   1. Tokens   – SoundCloud's own CSS variables are re-pointed at the 2018 palette and
+                 font, so every button, link, menu and input follows without a rule each.
+   2. Page     – grey page with one 1240px content column on top of it.
+   3. Parts    – header, lists, profile, track page, sidebar, player.
+   Rules: no hairline dividers (space separates things), 3px corners, square artwork,
+   26px buttons 5px apart, everything else on an 8px grid.
+   BetterCloud's own UI (panels, menus, labels) follows this palette through the --u-* tokens in content.css.
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+html.scfx-classic {
+  --c-page: #0e0e0e;  --c-card: #181818;  --c-raise: #222;     --c-hover: #202020;
+  --c-ink: #e5e5e5;   --c-ink2: #ccc;     --c-sub: #999;       --c-dim: #777;   --c-strong: #fff;
+  --c-line: #383838;  --c-line2: #555;    --c-field: #262626;  --c-tag: #3a3a3a; --c-tag-ink: #ddd;
+  --c-bar: #222;      --c-track: #4a4a4a; --c-link: #6ba6e8;
+  --c-orange: #f50;   --c-orange2: #f30;  --c-grad: linear-gradient(#f70, #f30);
+  --c-head: #333;     --c-head-on: #111;
+  --c-gap: 5px;       --c-btn: 26px;
+  /* Interstate was SoundCloud's font; Overpass is its free cousin, bundled in fonts/ */
+  --c-font: Interstate, "BC Overpass", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+/* Light mode is the real 2018 palette */
+html.scfx-classic.bc-mode-light {
+  --c-page: #f2f2f2;  --c-card: #fff;     --c-raise: #f8f8f8;  --c-hover: #f5f5f5;
+  --c-ink: #333;      --c-ink2: #333;     --c-sub: #999;       --c-dim: #aaa;   --c-strong: #000;
+  --c-line: #e5e5e5;  --c-line2: #ccc;    --c-field: #fff;     --c-tag: #999;   --c-tag-ink: #fff;
+  --c-bar: #f2f2f2;   --c-track: #ccc;    --c-link: #38d;
+}
+
+/* Fonts: also inside SoundCloud's nested dark/light islands (hero titles, badges) */
+html.scfx-classic :is(body, .theme-dark, .theme-light) {
+  --font-main: var(--c-font); --font-sans-serif-family: var(--c-font);
+  --typography-body-font: 400 14px/20px var(--c-font);
+  --typography-body1-font: 400 16px/24px var(--c-font);
+  --typography-body2-font: 400 14px/20px var(--c-font);
+  --typography-captions-font: 400 12px/16px var(--c-font);
+  --typography-display1-font: 300 40px/48px var(--c-font);
+  --typography-display2-font: 300 32px/40px var(--c-font);
+  --typography-display3-font: 300 28px/36px var(--c-font);
+  --typography-heading1-font: 300 24px/32px var(--c-font);
+  --typography-heading2-font: 300 22px/28px var(--c-font);
+  --typography-heading3-font: 400 16px/24px var(--c-font);
+  --typography-heading4-font: 400 14px/20px var(--c-font);
+  --typography-heading5-font: 400 12px/16px var(--c-font);
+}
+/* Colours: the page itself */
+html.scfx-classic body {
+  --background-surface-color: var(--c-card); --surface-color: var(--c-card);
+  --background-highlight-color: var(--c-raise); --highlight-color: var(--c-raise);
+  --primary-color: var(--c-ink); --font-primary-color: var(--c-ink);
+  --secondary-color: var(--c-sub); --font-secondary-color: var(--c-sub);
+  --link-color: var(--c-link); --font-link-color: var(--c-link);
+  --link-standard-color: var(--c-link); --link-standard-hover-color: var(--c-link);
+  --link-primary-color: var(--c-ink); --link-primary-hover-color: var(--c-strong);
+  --link-secondary-color: var(--c-sub); --link-secondary-hover-color: var(--c-ink);
+  --input-default-background-color: var(--c-field); --input-focused-background-color: var(--c-field);
+  --input-placeholder-background-color: var(--c-field); --input-default-border-color: var(--c-line);
+  --input-placeholder-border-color: var(--c-line); --input-focused-border-color: var(--c-line2);
+  --input-default-font-color: var(--c-ink); --input-focused-font-color: var(--c-ink);
+  --button-primary-background-color: var(--c-orange); --button-primary-font-color: #fff;
+  --button-primary-hover-font-color: #fff; --button-primary-active-background-color: var(--c-orange2);
+  --button-primary-active-font-color: #fff;
+  --button-secondary-background-color: var(--c-card); --button-secondary-active-background-color: var(--c-card);
+  --button-secondary-font-color: var(--c-ink); --button-secondary-hover-font-color: var(--c-strong);
+  --button-secondary-active-font-color: var(--c-strong);
+  --button-secondary-selected-background-color: var(--c-card); --button-secondary-selected-hover-font-color: var(--c-orange2);
+  --button-tertiary-background-color: transparent; --button-tertiary-active-background-color: transparent;
+  --button-tertiary-font-color: var(--c-ink); --button-tertiary-hover-font-color: var(--c-strong);
+  --tag-default-background-color: var(--c-tag); --tag-default-font-color: var(--c-tag-ink); --tag-default-font-hover-color: #fff;
+  --tag-selected-background-color: var(--c-orange); --tag-selected-font-color: #fff;
+  --imageBorder-color: transparent;
+  background: var(--c-page) !important; color: var(--c-ink); font-family: var(--c-font) !important;
+}
+html.scfx-classic body :where(button, input, select, textarea, h1, h2, h3, h4) { font-family: var(--c-font); }
+html.scfx-classic :is(h1, h2, h3, h4, .sc-text-h1, .sc-text-h2, .sc-text-h3, .sc-text-h4, .sc-text-h5):not(:where(#bc-pop *, #bc-acct *, #bc-dl *)) {
+  font-weight: 400; letter-spacing: 0;
+}
+
+/* ---------- 2. Page: one content column on a quiet background ---------- */
+html.scfx-classic #app > .l-container.l-content { background: var(--c-card); box-sizing: border-box; }
+html.scfx-classic:not([data-bc-page="messages"]) #app > .l-container.l-content { min-height: 100vh; }   /* SoundCloud measures Messages itself */
+/* every SoundCloud divider line goes; spacing does the separating */
+html.scfx-classic :is(.sc-border-light, .sc-border-light-bottom, .sc-border-light-top, .sc-border-light-left, .sc-border-light-right,
+  .userInfoBar, .profileTabs, .infoStats, .sidebarHeader, .sidebarModule, .l-footer, .l-main, .l-about-left, .commentsList__item,
+  .listenEngagement__footer, .trackList__item, .soundList__item, .userStreamItem, .web-profiles) {
+  border-color: transparent !important; box-shadow: none !important;
+}
+html.scfx-classic .l-fluid-fixed .l-main { padding: 24px 32px 0 0; }
+html.scfx-classic .l-main > .l-heading:has(.modularHomeHeading__title) { padding-left: 16px; }
+html.scfx-classic .l-fluid-fixed .l-user-main { padding: 0 32px 0 0; }
+html.scfx-classic .modularHomeHeading__title { padding: 0 !important; font: 300 24px/32px var(--c-font) !important; }
+
+/* promo strip under the header: flat, no box */
+html.scfx-classic .l-product-banners :is(div, section, aside) { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+html.scfx-classic .l-product-banners > * { background: var(--c-raise) !important; }
+
+/* ---------- 3a. Header: charcoal bar, orange logo block, black selected tab ---------- */
+html.scfx-classic .header { height: 46px !important; background: var(--c-head) !important; border: 0 !important; box-shadow: none !important; }
+html.scfx-classic .header__inner { height: 46px; padding: 0 !important; }
+html.scfx-classic .header__logo { height: 46px; margin: 0 !important; padding: 0 11px !important; box-sizing: border-box; background: var(--c-grad) !important; }
+html.scfx-classic .header__logoLink { margin-right: 0 !important; color: #fff !important; transform: translateX(var(--bc-logo-shift, 0px)); }
+html.scfx-classic .header__logo svg, html.scfx-classic .header__logo svg * { fill: #fff !important; color: #fff !important; }
+html.scfx-classic .header__navMenu > li { height: 46px; border: 0 !important; }
+html.scfx-classic .header__navMenuItem {
+  display: flex !important; align-items: center; justify-content: center; height: 46px; min-width: 104px; box-sizing: border-box;
+  margin: 0 !important; padding: 0 16px !important; font: 400 14px/20px var(--c-font) !important; color: #ccc !important;
+}
+html.scfx-classic .header__navMenuItem:hover { color: #fff !important; }
+html.scfx-classic .header__navMenuItem:is(.selected, .active) { color: #fff !important; background: var(--c-head-on) !important; }
+html.scfx-classic .header__navMenu :is(li, a)::before, html.scfx-classic .header__navMenu :is(li, a)::after { display: none !important; }
+html.scfx-classic .header__navMenu > li > a, html.scfx-classic .header__navMenu > li > a.selected { border: 0 !important; box-shadow: none !important; outline-offset: -3px; }
+/* search: small light box, as it was */
+html.scfx-classic .headerSearch { height: 46px; margin: 0 16px !important; padding: 9px 0 !important; }
+html.scfx-classic .headerSearch__input {
+  height: 28px !important; min-height: 0 !important; padding: 0 32px 0 10px !important; border: 0 !important; border-radius: 4px !important;
+  background: #e5e5e5 !important; color: #333 !important; font: 400 14px/28px var(--c-font) !important; box-shadow: none !important;
+}
+html.scfx-classic .headerSearch__input:focus { background: #fff !important; }
+html.scfx-classic .headerSearch__input::placeholder { color: #777 !important; opacity: 1; }
+html.scfx-classic .headerSearch__submit { top: 13px !important; right: 8px !important; width: 20px !important; height: 20px !important; }
+html.scfx-classic .headerSearch__submit :is(div, svg) { width: 20px; height: 20px; color: #666 !important; }
+/* right side: everything 46px tall and vertically centred */
+html.scfx-classic .header__right { display: flex !important; align-items: center; height: 46px; }
+html.scfx-classic .header__right > *, html.scfx-classic .header__userNav { float: none !important; display: flex; align-items: center; height: 46px; box-sizing: border-box; }
+html.scfx-classic .header__right :is(a, .uploadButton__title, .header__userNavUsername):not(.sc-button) { color: #ccc !important; font-weight: 400 !important; }
+html.scfx-classic .header__right :is(a, .uploadButton__title):not(.sc-button):hover,
+html.scfx-classic .header__right a:hover .uploadButton__title { color: #fff !important; }
+html.scfx-classic .header__right :is(.header__link, .header__userNavUsernameButton) { margin: 0 !important; padding: 0 12px !important; height: 46px; display: flex; align-items: center; }
+html.scfx-classic .header__userNavAvatar { margin-top: 0 !important; }
+html.scfx-classic .header__userNav :is(a, button).selected, html.scfx-classic .header__moreButton.selected { background: var(--c-head-on) !important; color: #fff !important; }
+html.scfx-classic .header__loginMenu { padding: 0 8px 0 0 !important; gap: 8px; }
+html.scfx-classic .header__loginMenu .sc-button { position: static !important; float: none !important; align-self: center !important; margin: 0 !important; border-radius: 3px !important; }
+html.scfx-classic .header__loginMenu .onetapAuthContainer { position: absolute; }
+html.scfx-classic .header__loginMenu .loginButton { background: transparent !important; border-color: #666 !important; color: #fff !important; }
+
+/* ---------- 3b. Buttons: 26px outlines, one size everywhere ---------- */
+html.scfx-classic .sc-button:not(:where(.sc-button-play, .playControl, .moreActions__button, .headerSearch__submit, .soundActions__purchaseLink, .playableTile__actionButton, .tileGallery__sliderButton, .commentForm__submitButton, .modal__closeButton, .playControls *, #bc-pop *)) {
+  box-sizing: border-box; height: var(--c-btn); min-height: 0; padding: 0 9px; border: 1px solid var(--c-line); border-radius: 3px;
+  background: var(--c-card); color: var(--c-ink); font: 400 12px/24px var(--c-font); box-shadow: none; vertical-align: top;
+}
+html.scfx-classic .sc-button:not(:where(.sc-button-play, .playControl, .moreActions__button, .headerSearch__submit, .soundActions__purchaseLink, .playableTile__actionButton, .tileGallery__sliderButton, .commentForm__submitButton, .modal__closeButton, .playControls *, #bc-pop *)):hover { border-color: var(--c-line2); color: var(--c-strong); }
+html.scfx-classic .sc-button:not(:where(.sc-button-play, .playControls *)) .sc-button-label { font: inherit; }
+html.scfx-classic .sc-button-icon:not(:where(.sc-button-play, .playControls *, .headerSearch__submit, .playableTile__actionButton, .tileGallery__sliderButton)) { min-width: 30px; padding: 0 6px; }
+html.scfx-classic .sc-button-selected:not(:where(.sc-button-play, .playControls *, #bc-pop *)) { color: var(--c-orange) !important; border-color: var(--c-orange) !important; }
+html.scfx-classic :is(.sc-button-cta, .sc-button-primary):not(:where(.sc-button-selected, .sc-button-play, .playControls *)) {
+  background: var(--c-orange) !important; border-color: var(--c-orange) !important; color: #fff !important;
+}
+html.scfx-classic :is(.sc-button-cta, .sc-button-primary):not(:where(.sc-button-selected, .sc-button-play, .playControls *)):hover { background: var(--c-orange2) !important; }
+html.scfx-classic .soundActions__purchaseLink { display: flex; align-items: center; height: var(--c-btn); min-height: 0; padding: 0 6px; background: none !important; color: var(--c-sub); }
+html.scfx-classic .soundActions__purchaseLink:hover { color: var(--c-ink); }
+html.scfx-classic .tileGallery__sliderButton { border: 0 !important; background: rgba(0,0,0,.75) !important; color: #fff !important; }
+/* even 5px gaps in every row of buttons (SoundCloud's clearfix pseudo-elements would count as items) */
+html.scfx-classic :is(.soundActions, .soundActions .sc-button-group, .userInfoBar__buttons .sc-button-group)::before,
+html.scfx-classic :is(.soundActions, .soundActions .sc-button-group, .userInfoBar__buttons .sc-button-group)::after { display: none !important; }
+html.scfx-classic :is(.soundActions, .userInfoBar__buttons) .sc-button-group { display: flex; align-items: center; gap: var(--c-gap); }
+html.scfx-classic :is(.soundActions, .userInfoBar__buttons) .sc-button-group > * { float: none !important; margin: 0 !important; }
+html.scfx-classic .soundActions { display: flex; align-items: center; gap: var(--c-gap); }
+html.scfx-classic .soundActions > * { margin: 0 !important; }
+
+/* ---------- 3c. Play buttons: orange circles ---------- */
+html.scfx-classic .sc-button-play:not(.playControl) {
+  background: var(--c-grad) !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; opacity: 1 !important;
+}
+html.scfx-classic .sc-button-play:not(.playControl):hover { background: var(--c-orange2) !important; }
+html.scfx-classic .sc-button-play:not(.playControl) :is(svg, svg *) { color: #fff !important; fill: #fff !important; }
+
+/* ---------- 3d. Artwork: square; people: round ---------- */
+html.scfx-classic :is(.playableTile__artwork, .sound__coverArt, .listenArtworkWrapper, .listenArtworkWrapper__artwork, .fullHero__artwork .image,
+  .sc-artwork:not(.image__rounded), .image__full:not(.image__rounded)) { border-radius: 0 !important; }
+
+/* ---------- 3e. Home: tiles closer together, no dead space between rows ---------- */
+html.scfx-classic .mixedModularHome__item .tileGallery__slider { padding-bottom: 8px !important; }
+html.scfx-classic :is(.mixedSelectionModule__titleText, .selectionModule__titleText, .collectionSection__heading) { font: 300 22px/28px var(--c-font) !important; }
+html.scfx-classic :is(.playableTile__mainHeading, .playableTile__heading) { font-weight: 400 !important; color: var(--c-ink) !important; }
+html.scfx-classic :is(.playableTile__usernameHeading, .playableTile__description) { font: 400 12px/18px var(--c-font) !important; color: var(--c-sub) !important; }
+
+/* ---------- 3f. Track rows ---------- */
+html.scfx-classic .sound .soundTitle__username, html.scfx-classic .sound .soundTitle__secondary { font: 400 12px/18px var(--c-font) !important; color: var(--c-sub) !important; }
+html.scfx-classic .sound:not(.listenContext) .soundTitle__title { font: 400 15px/20px var(--c-font) !important; color: var(--c-ink) !important; }
+html.scfx-classic .sound:not(.listenContext) .soundTitle__title:hover { color: var(--c-strong) !important; }
+html.scfx-classic .sound .relativeTime { color: var(--c-sub) !important; }
+html.scfx-classic :is(.sound, .fullHero) :is(.soundTitle__tag, .sc-tag) {
+  height: 18px !important; padding: 0 8px !important; border: 0 !important; border-radius: 9px !important;
+  background: var(--c-tag) !important; color: var(--c-tag-ink) !important; font: 400 11px/18px var(--c-font) !important;
+}
+html.scfx-classic .sc-ministats { color: var(--c-sub) !important; font: 400 11px/16px var(--c-font) !important; }
+html.scfx-classic :is(.trackItem, .trackList__item):hover { background: var(--c-hover); }
+html.scfx-classic :is(.trackItem__trackTitle, .trackItem__username, .compactTrackListItem__trackTitle, .compactTrackListItem__user) { font-weight: 400 !important; }
+html.scfx-classic .spotlight .sc-text-h2, html.scfx-classic :is(.spotlightTitle, .spotlight__header, .userstream__header) { font: 300 20px/28px var(--c-font) !important; color: var(--c-ink) !important; }
+
+/* ---------- 3g. Search: orange block on the chosen filter ---------- */
+html.scfx-classic .searchOptions__navigationItem { margin-bottom: 0 !important; padding: 6px 16px !important; border-radius: 0 !important; background: transparent !important; }
+html.scfx-classic .searchOptions__navigationItem:hover { background: var(--c-raise) !important; }
+html.scfx-classic .searchOptions__navigationItem.active { background: var(--c-orange) !important; }
+html.scfx-classic .searchOptions__navigationItem .searchOptions__navigationLink { font: 400 14px/20px var(--c-font) !important; color: var(--c-ink) !important; }
+html.scfx-classic .searchOptions__navigationItem.active .searchOptions__navigationLink { color: #fff !important; }
+
+/* ---------- 3h. Profile: edge-to-edge banner, name in black boxes ---------- */
+html.scfx-classic .l-user-hero { padding: 0 !important; }
+html.scfx-classic :is(.profileHeader, .profileHeaderBackground, .profileHeaderBackground__visual) { border-radius: 0 !important; }
+html.scfx-classic .profileHeaderBackground__visual { background-size: cover !important; background-position: center !important; }
+html.scfx-classic .profileHeaderInfo__content { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+html.scfx-classic .profileHeaderInfo__content > br { display: none; }
+html.scfx-classic :is(.profileHeaderInfo__userName, .profileHeaderInfo__additional) {
+  display: block !important; box-sizing: border-box; max-width: 100%; margin: 0 !important; background: rgba(0,0,0,.8) !important; text-shadow: none;
+}
+html.scfx-classic .profileHeaderInfo__userName { padding: 3px 10px !important; color: #fff !important; font: 400 24px/32px var(--c-font) !important; }
+html.scfx-classic .profileHeaderInfo__additional { padding: 3px 10px !important; color: #ccc !important; font: 400 15px/20px var(--c-font) !important; }
+/* the badge line is empty for most people: don't leave a stray black dash */
+html.scfx-classic .profileHeaderInfo__additional:has(> .creatorBadge) { padding: 0 !important; background: none !important; }
+html.scfx-classic .profileHeaderInfo__additional:has(> .creatorBadge:empty),
+html.scfx-classic .profileHeaderInfo__additional:has(> .creatorBadge):not(:has(.creatorBadge__container)) { display: none !important; }
+html.scfx-classic .userInfoBar { padding: 0 16px !important; min-height: 58px; border: 0 !important; }
+html.scfx-classic .userInfoBar__tabs { padding: 0 !important; }
+html.scfx-classic .profileTabs .g-tabs-item { margin: 0 24px 0 0 !important; border: 0 !important; }
+html.scfx-classic .g-tabs-link { font: 400 14px/20px var(--c-font) !important; color: var(--c-ink) !important; border: 0 !important; }
+html.scfx-classic .profileTabs .g-tabs-link { padding: 19px 0 17px !important; font-size: 16px !important; box-shadow: none !important; }
+html.scfx-classic .g-tabs-link:hover { color: var(--c-strong) !important; }
+html.scfx-classic .g-tabs-link.active { color: var(--c-orange) !important; box-shadow: inset 0 -2px 0 var(--c-orange) !important; }
+
+/* ---------- 3i. Sidebar: small grey headings, light numbers ---------- */
+html.scfx-classic .infoStats__title { margin: 0 !important; font: 400 12px/18px var(--c-font) !important; color: var(--c-sub) !important; }
+html.scfx-classic .infoStats__value { font: 300 22px/28px var(--c-font) !important; color: var(--c-ink2) !important; }
+html.scfx-classic .infoStats__stat { border: 0 !important; text-indent: 0 !important; }
+html.scfx-classic .sidebarModule { margin-bottom: 24px !important; }
+html.scfx-classic .sidebarModule:is(.collapsed, .empty), html.scfx-classic .sidebarModule:has(> .sidebarContent > iframe.m-hidden) { margin: 0 !important; }
+html.scfx-classic .sidebarHeader { border: 0 !important; padding: 4px 16px !important; }
+html.scfx-classic .sidebarHeader__title, html.scfx-classic .sidebarHeader__title * {
+  font: 400 14px/20px var(--c-font) !important; color: var(--c-sub) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+html.scfx-classic .sidebarHeader__more { font: 400 12px/20px var(--c-font) !important; color: var(--c-dim) !important; }
+html.scfx-classic .l-footer { border: 0 !important; font: 400 12px/20px var(--c-font) !important; color: var(--c-dim) !important; }
+html.scfx-classic .l-footer a { font: inherit !important; color: var(--c-dim) !important; }
+html.scfx-classic .l-footer .localeSelector_language { color: var(--c-link) !important; }
+
+/* ---------- 3j. Track page ---------- */
+html.scfx-classic .fullListenHero { width: auto !important; margin: 0 !important; border-radius: 0 !important; overflow: hidden; }
+html.scfx-classic .l-listen-wrapper { padding-top: 0; }
+/* artist above title, each line in its own black box, never overlapping */
+html.scfx-classic .fullHero .soundTitle__usernameTitleContainer { display: flex; flex-direction: column; gap: 6px; bottom: 0 !important; margin: 0 !important; }
+html.scfx-classic .fullHero .soundTitle__usernameHeroContainer { order: -1; }
+html.scfx-classic .fullHero :is(.soundTitle__title, .soundTitle__username)::before { display: none !important; }
+html.scfx-classic .fullHero :is(.soundTitle__title, .soundTitle__username) {
+  display: inline !important; position: static !important; background: rgba(0,0,0,.8) !important;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html.scfx-classic .fullHero .soundTitle__title { padding: 4px 8px !important; color: #fff !important; font: 400 24px/38px var(--c-font) !important; }
+html.scfx-classic .fullHero .soundTitle__username { padding: 4px 8px !important; font: 400 16px/26px var(--c-font) !important; }
+html.scfx-classic .fullHero .soundTitle__username :is(a, div, span) { font: inherit !important; }
+html.scfx-classic .fullHero .soundTitle__username :is(a, div, span):not(.verifiedBadge) { color: #ccc !important; }
+html.scfx-classic .fullHero .verifiedBadge { color: var(--c-link) !important; }
+html.scfx-classic .fullHero .soundTitle__username a:hover { color: #fff !important; }
+html.scfx-classic .fullHero__uploadTime, html.scfx-classic .fullHero__uploadTime * { color: #fff !important; font: 400 12px/18px var(--c-font) !important; }
+html.scfx-classic .fullHero__playerArea [class*="timeIndicator"] {
+  padding: 1px 4px !important; border-radius: 0 !important; background: rgba(0,0,0,.8) !important; color: #fff !important; font-size: 11px !important;
+}
+html.scfx-classic .listenEngagement__commentForm { border: 0 !important; background: none !important; }
+html.scfx-classic .commentForm__input { border-radius: 3px !important; }
+html.scfx-classic .commentForm__submitButton { border: 0 !important; background: none !important; }
+html.scfx-classic .listenEngagement__footer { padding: 12px 16px 0 !important; border: 0 !important; }
+html.scfx-classic .listenArtistInfo :is(h3, a, .userBadge__title) { font-weight: 400 !important; }
+html.scfx-classic .listenLogin { background: var(--c-raise) !important; border: 0 !important; border-radius: 0 !important; }
+html.scfx-classic .commentsList__title { font: 400 14px/20px var(--c-font) !important; color: var(--c-sub) !important; }
+
+/* ---------- 3k. Player: flat strip, plain icons, orange progress ---------- */
+html.scfx-classic :is(.playControls__bg, .playControls__inner) { background: var(--c-bar) !important; border: 0 !important; box-shadow: none !important; }
+html.scfx-classic .playControls__inner { height: 48px; }
+html.scfx-classic .playControls .sc-button:not(.queue *) { background: transparent !important; border: 0 !important; color: var(--c-ink) !important; }
+html.scfx-classic .playControls .sc-button-selected:not(.queue *), html.scfx-classic .playControls :is(.m-shuffling, .m-one, .m-all) { color: var(--c-orange) !important; }
+html.scfx-classic .playControls .playControl { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html.scfx-classic .playControls .playControl :is(svg, svg *) { color: var(--c-ink) !important; fill: var(--c-ink) !important; }
+html.scfx-classic .playControls :is(.playControl, .skipControl):hover :is(svg, svg *) { color: var(--c-strong) !important; fill: var(--c-strong) !important; }
+html.scfx-classic .playbackTimeline__progressBackground { height: 1px; background: var(--c-track) !important; }
+html.scfx-classic .playbackTimeline__progressBar { height: 1px; background: var(--c-orange) !important; }
+html.scfx-classic .playbackTimeline__progressHandle { background: var(--c-orange) !important; border-color: var(--c-orange) !important; }
+html.scfx-classic .playbackTimeline__timePassed, html.scfx-classic .playbackTimeline__timePassed * { color: var(--c-orange) !important; }
+html.scfx-classic :is(.playbackTimeline__timePassed, .playbackTimeline__duration) { font: 400 11px/24px var(--c-font) !important; }
+html.scfx-classic .playbackSoundBadge__titleLink, html.scfx-classic .playbackSoundBadge__titleLink * { font-weight: 400 !important; color: var(--c-ink) !important; }
+html.scfx-classic .playbackSoundBadge__lightLink { font-size: 12px !important; color: var(--c-sub) !important; }
+
+/* ---------- 3l. Menus ---------- */
+html.scfx-classic .dropdownMenu > div { border: 1px solid var(--c-line) !important; border-radius: 0 0 3px 3px !important; background: var(--c-card) !important; box-shadow: 0 2px 6px rgba(0,0,0,.25) !important; }
+html.scfx-classic .headerMenu__list { border: 0 !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+html.scfx-classic .headerMenu__link { padding-top: 5px !important; padding-bottom: 5px !important; font: 400 14px/20px var(--c-font) !important; color: var(--c-ink) !important; }
+html.scfx-classic .headerMenu__link:hover { background: var(--c-raise) !important; color: var(--c-strong) !important; }
+html.scfx-classic .moreActions__button { font: 400 13px/20px var(--c-font) !important; color: var(--c-ink) !important; }
+html.scfx-classic .moreActions__button:hover { color: var(--c-orange) !important; }

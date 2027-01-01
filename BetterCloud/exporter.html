@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterCloud Exporter</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 24px; }
+  .card { background: var(--card); border-radius: 3px; padding: 16px; display: grid; gap: 16px; }
+  .drop { border: 1px dashed var(--line2); border-radius: 3px; padding: 32px 16px; text-align: center; cursor: pointer; }
+  .drop.over, .drop:hover { border-color: var(--acc); }
+  .files { display: grid; gap: 5px; }
+  .files:empty { display: none; }
+  .file { display: flex; justify-content: space-between; gap: 16px; padding: 6px 12px; background: var(--raise); border-radius: 3px; font-size: 13px; }
+  .file span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file .st { color: var(--sub); white-space: nowrap; }
+  .file .st.ok { color: #3a9d5d; } .file .st.err { color: #e5484d; }
+  .presets, .actions { display: flex; gap: 5px; flex-wrap: wrap; }
+  audio { width: 100%; }
+</style>
+</head>
+<body>
+<div class="bar"><h1>BetterCloud Exporter</h1></div>
+<main>
+  <div>
+    <p class="sub">Apply speed and pitch effects to audio files on your computer, then save them as WAV.</p>
+  </div>
+
+  <div class="card">
+    <div class="drop" id="drop">Drop audio files here or click to choose<br><span class="note">MP3, WAV, FLAC, OGG, M4A — several at once is fine</span></div>
+    <input id="picker" type="file" accept="audio/*" multiple hidden>
+    <div class="files" id="files"></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span>Speed</span><b id="val">1.00x</b></div>
+    <input id="speed" type="range" min="0.5" max="2" step="0.01" value="1">
+    <div class="presets">
+      <button data-s="1">1x</button><button data-s="1.25">Sped up</button>
+      <button data-s="1.35">Nightcore</button><button data-s="0.8">Slowed</button>
+    </div>
+    <label><input id="keep" type="checkbox"> Keep original pitch (time-stretch)</label>
+    <div class="note" id="semis"></div>
+    <audio id="player" controls hidden></audio>
+    <div class="actions"><button id="run" class="main" disabled>Export all</button><button id="preview" disabled>Preview first file (20 s)</button></div>
+  </div>
+</main>
+<script src="exporter.js"></script>
+</body>
+</html>

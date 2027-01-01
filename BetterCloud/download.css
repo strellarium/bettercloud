@@ -1,0 +1,17 @@
+/* ---------- BetterCloud download button (matches SoundCloud's action buttons) ---------- */
+#bc-dl { position: relative; display: inline-block; vertical-align: top; margin-left: 4px; }
+#bc-dl .bc-dl-btn { display: inline-flex !important; align-items: center; gap: 4px; }
+#bc-dl .bc-dl-btn svg { display: block; flex: none; }
+#bc-dl .bc-dl-btn.bc-dl-off { opacity: .45; cursor: default; }
+#bc-dl .bc-dl-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 2147483001; width: 260px; padding: 8px 0;
+  background: var(--u-bg); color: var(--u-ink); border: 1px solid var(--u-line); border-radius: var(--u-r); box-shadow: var(--u-shadow);
+  font-family: var(--u-font); font-size: 14px; line-height: 20px; text-align: left;
+}
+#bc-dl .bc-dl-menu[hidden] { display: none; }
+#bc-dl .bc-dl-item { display: grid; padding: 6px 12px; cursor: pointer; outline: none; }
+#bc-dl .bc-dl-item:hover, #bc-dl .bc-dl-item:focus-visible { background: var(--u-hover); }
+#bc-dl .bc-dl-item b { font-weight: var(--u-w); }
+#bc-dl .bc-dl-item small { font-size: 12px; line-height: 16px; color: var(--u-sub); }
+#bc-dl .bc-dl-note { padding: 6px 12px 2px; font-size: 12px; line-height: 16px; color: var(--u-sub); }
+#bc-dl .bc-dl-warn { color: var(--u-acc); }

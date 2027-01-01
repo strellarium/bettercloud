@@ -1,0 +1,46 @@
+/* ---------- Hide AI music ---------- */
+.bc-ai-tile { display: none !important; }
+.bc-ai-row { content-visibility: visible !important; min-height: 0 !important; height: auto !important; margin: 0 0 8px !important; }
+.bc-ai-row > *:not(.bc-ai-note) { display: none !important; }
+.bc-ai-note { display: flex; align-items: center; gap: 12px; padding: 4px 16px; font-size: 12px; line-height: 20px; color: var(--u-sub); }
+.bc-ai-note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc-ai-note button { flex: none; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.bc-ai-note button:hover { color: var(--u-acc); }
+.bc-ai-note button:focus-visible, .bc-ai-toast button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.bc-ai-toast button { margin-left: 12px; padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* ---------- Fake badges on your profile ---------- */
+.bc-badge-tick { display: inline-block; width: 16px; height: 16px; margin-left: 8px; vertical-align: -1px; line-height: 0; }
+.bc-badges { display: flex; flex-wrap: wrap; gap: 5px; max-width: 480px; margin-top: 4px; }
+.bc-badges .bc-badge {
+  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px 0 4px; background: #303030; color: #fff;
+  font-size: 11px; line-height: 20px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+}
+.bc-badges svg { flex: none; }
+
+/* ---------- Rows in SoundCloud's "…" menu ---------- */
+.dropdownMenu:has(> .moreMenu .bc-tm) { width: 220px !important; margin-left: -50px; }   /* keeps the right edge where it was */
+.dropdownMenu > .moreMenu:has(.bc-tm) { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--u-track) transparent; }
+.bc-x { margin-top: 8px; }
+.bc-x ul { margin: 0; padding: 0; }
+.bc-x-row {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 30px; box-sizing: border-box; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer;
+}
+.bc-x-row input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.bc-x-row i { position: relative; flex: none; width: 30px; height: 18px; border-radius: var(--u-knob); background: var(--u-track); }
+.bc-x-row i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: calc(var(--u-knob) - 1px); background: #fff; }
+.bc-x-row input:checked + i { background: var(--u-acc); }
+.bc-x-row input:checked + i::after { transform: translateX(12px); }
+.bc-x-row input:focus-visible + i, .bc-x-more:focus-visible { outline: 2px solid var(--u-acc); outline-offset: 2px; }
+.bc-x-more b { width: 7px; height: 7px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.bc-x-more[aria-expanded="true"] b { transform: translateY(3px) rotate(225deg); }
+.bc-x-badges { padding-left: 10px; }
+.bc-x-badges[hidden] { display: none; }
+.bc-x-badges .bc-x-row { font-size: 13px; min-height: 28px; }
+.bc-x-custom {
+  width: 100%; height: 28px; margin-top: 4px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--u-line); border-radius: var(--u-r);
+  background: transparent; color: inherit; font: inherit; font-size: 13px;
+}
+.bc-x-custom:focus { outline: none; border-color: var(--u-acc); }
+.bc-x-note { padding-top: 6px; font-size: 12px; line-height: 16px; color: var(--u-sub); }

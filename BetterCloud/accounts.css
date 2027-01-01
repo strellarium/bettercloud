@@ -1,0 +1,49 @@
+/* ---------- BetterCloud account switcher (matches SoundCloud's header menus) ---------- */
+#bc-acct { position: relative; height: 46px; display: flex; align-items: center; }
+#bc-acct .bc-acct-btn {
+  display: flex; align-items: center; height: 46px; padding: 0 8px; border: 0; background: none;
+  color: #999; cursor: pointer;
+}
+#bc-acct .bc-acct-btn:hover, #bc-acct .bc-acct-btn.bc-open { color: #fff; }
+#bc-acct .bc-acct-btn:focus-visible { outline: 2px solid var(--bc-accent, #f50); outline-offset: -4px; }
+#bc-acct .bc-acct-menu {
+  position: absolute; top: 46px; right: 0; z-index: 2147483001; width: 260px; padding: 8px 0;
+  background: var(--u-bg); color: var(--u-ink); border: 1px solid var(--u-line); border-radius: var(--u-r); box-shadow: var(--u-shadow);
+  font-family: var(--u-font); font-size: 14px; line-height: 20px; text-align: left;
+}
+#bc-acct .bc-acct-menu[hidden] { display: none; }
+#bc-acct .bc-cur { display: flex; align-items: center; gap: 10px; padding: 6px 12px 8px; }
+#bc-acct .bc-cur > div { display: grid; min-width: 0; }
+#bc-acct .bc-cur b { font-weight: var(--u-w); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bc-acct .bc-cur small { font-size: 12px; line-height: 16px; color: var(--u-sub); }
+#bc-acct .bc-msg { padding: 6px 12px; color: var(--u-sub); }
+#bc-acct .bc-sep { height: var(--u-rule); margin: 4px 0; background: var(--u-line); }
+#bc-acct .bc-item {
+  display: flex !important; align-items: center !important; gap: 10px; min-height: 48px; padding: 6px 12px !important;
+  cursor: pointer; outline: none; width: auto !important;
+}
+#bc-acct .bc-item:hover, #bc-acct .bc-item:focus-visible { background: var(--u-hover); }
+#bc-acct .bc-add { min-height: 36px; font-weight: var(--u-w); }
+/* name + @handle, like a channel switcher */
+#bc-acct .bc-who { flex: 1 1 auto !important; min-width: 0 !important; display: flex !important; flex-direction: column; justify-content: center; }
+#bc-acct .bc-name {
+  display: block !important; color: var(--u-ink) !important; font-size: 14px !important; line-height: 20px !important; font-weight: var(--u-w) !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; visibility: visible !important; opacity: 1 !important;
+  background: none !important; width: auto !important;
+}
+#bc-acct .bc-handle {
+  display: block !important; color: var(--u-sub) !important; font-size: 12px !important; line-height: 16px !important; font-weight: 400 !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none !important;
+}
+#bc-acct .bc-av { flex: 0 0 auto !important; display: block; border-radius: 50% !important; object-fit: cover; background: var(--u-chip); }
+#bc-acct .bc-av-letter { display: grid !important; place-items: center; font-size: 13px; font-weight: var(--u-w); color: var(--u-chip-ink); }
+/* small square remove button on the right; nothing can stretch it */
+#bc-acct .bc-x {
+  all: unset; box-sizing: border-box !important;
+  flex: 0 0 22px !important; width: 22px !important; height: 22px !important; max-width: 22px !important;
+  display: grid !important; place-items: center !important;
+  border: 1px solid var(--u-line) !important; border-radius: 3px !important;
+  color: var(--u-sub) !important; background: transparent !important; cursor: pointer !important;
+}
+#bc-acct .bc-x:hover { color: var(--u-ink) !important; background: rgba(255,80,80,.25) !important; border-color: rgba(255,80,80,.6) !important; }
+#bc-acct .bc-x:focus-visible { outline: 2px solid var(--bc-accent, #f50) !important; outline-offset: 1px; }
