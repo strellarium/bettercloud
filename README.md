@@ -30,13 +30,19 @@ Free. Works in Brave, should work in Chrome and Edge. [How to install](#install)
 - Speed, bass, reverb, 8D and an EQ
 - A switch that hides AI music
 - Key and BPM of the song you're on
-- Account switching without logging out
+- An account manager: stay logged in to all your accounts and switch in two clicks
 - Lite mode: less lag, no ad slots or promoted tracks
 - Fake badges. Verify yourself, nobody else can see it
 
 ### Shuffle only the artists you want
 
 ![Picking artists on a Likes page](screenshots/5-likes.png)
+
+### Switch between your accounts
+
+![Account menu with four accounts](screenshots/7-accounts.png)
+
+Click the people icon at the top and pick one. To add another, hit **Add another account** and log in once.
 
 ### Mess with the sound
 
