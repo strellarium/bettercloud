@@ -1,4 +1,4 @@
-![BetterCloud: SoundCloud, back to 2018](screenshots/banner.png)
+![BetterCloud shown as a track on the 2018 SoundCloud player](screenshots/banner.png)
 
 # BetterCloud
 
@@ -10,7 +10,11 @@ It's a browser extension that works on the real soundcloud.com with your own acc
 
 ## Before and after
 
-Same pages, same day. Click a picture to see it full size.
+![The same track page, split: SoundCloud now on the left, with BetterCloud on the right](screenshots/before-after.png)
+
+Same page, same day. It was matched against real screenshots from June 2020, when the site still had this design: the words on the buttons, the notched play arrow, "Stream" instead of "Feed", and the spacing of the track header.
+
+Full pages, click one to see it bigger:
 
 | SoundCloud now | With BetterCloud |
 |:---:|:---:|
@@ -48,7 +52,7 @@ If the browser says the manifest file is missing, you picked the wrong folder. S
 
 Shuffle Play on your Likes page shuffles all of them, not just the few the page has loaded. **Customize** lets you pick artists, genre, length and when you liked something, then choose from 14 orders.
 
-![Customize panel on a Likes page with three artists picked](screenshots/5-likes.png)
+![Customize panel on a Likes page with two artists picked](screenshots/5-likes.png)
 
 It works by filling a private playlist on your account called "BetterCloud · Likes mix" and playing that. SoundCloud playlists stop at 500 tracks, so that's the most you get in one go.
 
