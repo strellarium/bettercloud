@@ -1,113 +1,76 @@
-![BetterCloud shown as a track on the 2018 SoundCloud player](screenshots/banner.png)
+![BetterCloud](screenshots/banner.png)
 
 # BetterCloud
 
-Makes SoundCloud look like 2018 again and adds the things it should have had: shuffle that covers all your likes, speed and effects, an EQ, and a switch that hides AI music.
+I got tired of the new SoundCloud, so I put the old one back.
 
-It's a browser extension that works on the real soundcloud.com with your own account.
+It's a browser extension. It runs on the normal soundcloud.com, so you keep your account, likes and playlists.
 
-**[Download the latest version](https://github.com/strellarium/bettercloud/releases/latest/download/BetterCloud.zip)** · [How to install](#how-to-install) · [What it does](#what-it-does) · [Questions](#questions)
+[<img src="screenshots/download.png" height="44" alt="Download BetterCloud">](https://github.com/strellarium/bettercloud/releases/latest/download/BetterCloud.zip)
 
-## Before and after
+Free. Works in Brave, should work in Chrome and Edge. [How to install](#install)
 
-![The same track page, split: SoundCloud now on the left, with BetterCloud on the right](screenshots/before-after.png)
+![SoundCloud now on the left, BetterCloud on the right](screenshots/before-after.png)
 
-Same page, same day. It was matched against real screenshots from June 2020, when the site still had this design: the words on the buttons, the notched play arrow, "Stream" instead of "Feed", and the spacing of the track header.
+<details>
+<summary><b>More before and after</b></summary>
+<br>
 
-Full pages, click one to see it bigger:
-
-| SoundCloud now | With BetterCloud |
+| Now | BetterCloud |
 |:---:|:---:|
-| **A track** | |
-| ![SoundCloud track page today](screenshots/track-now.png) | ![Track page with the 2018 look](screenshots/track-new.png) |
-| **An artist, in dark mode** | |
-| ![SoundCloud artist page today](screenshots/artist-now.png) | ![Artist page with the 2018 look](screenshots/artist-new.png) |
+| ![Track page now](screenshots/track-now.png) | ![Track page with BetterCloud](screenshots/track-new.png) |
+| ![Artist page now](screenshots/artist-now.png) | ![Artist page with BetterCloud](screenshots/artist-new.png) |
 
-## How to install
+</details>
 
-You need a computer with Brave, Chrome, Edge or another Chromium browser. It takes about a minute.
+## What you get
 
-1. **Download** [BetterCloud.zip](https://github.com/strellarium/bettercloud/releases/latest/download/BetterCloud.zip) and unzip it. Put the folder somewhere it can stay, like Documents, because the browser reads it from there.
-2. **Open your extensions page.** Copy the address for your browser into the address bar and press Enter:
+- The 2018 look, light or dark
+- Shuffle that plays all your likes, not just the ones that loaded
+- Speed, bass, reverb, 8D and an EQ
+- A switch that hides AI music
+- Key and BPM of the song you're on
+- Account switching without logging out
+- Lite mode: less lag, no ad slots or promoted tracks
+- Fake badges. Verify yourself, nobody else can see it
 
-   | Browser | Address |
-   |---|---|
-   | Brave | `brave://extensions` |
-   | Chrome | `chrome://extensions` |
-   | Edge | `edge://extensions` |
+### Shuffle only the artists you want
 
-3. **Turn on Developer mode.**
-4. **Click Load unpacked** and pick the `BetterCloud` folder. It's the one with `manifest.json` inside.
-5. **Refresh SoundCloud.** Done.
+![Picking artists on a Likes page](screenshots/5-likes.png)
 
-**Updating:** download the new zip and replace the old folder with the new one, in the same place. It reloads itself the next time you open SoundCloud. If it doesn't, click the reload arrow on its card.
+### Mess with the sound
 
-**Removing:** click Remove on its card. That also deletes everything it saved.
+![Speed, Effects and EQ tabs](screenshots/4-sound.png)
 
-If the browser says the manifest file is missing, you picked the wrong folder. Some unzip tools put a folder inside a folder, so go one level deeper.
+### Get rid of AI music
 
-## What it does
+![Hidden AI tracks and the menu](screenshots/6-hide-ai.png)
 
-### Likes
+## Install
 
-Shuffle Play on your Likes page shuffles all of them, not just the few the page has loaded. **Customize** lets you pick artists, genre, length and when you liked something, then choose from 14 orders.
+1. [Download the zip](https://github.com/strellarium/bettercloud/releases/latest/download/BetterCloud.zip) and unzip it somewhere it can stay.
+2. Go to `brave://extensions` (or `chrome://extensions`, `edge://extensions`).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and pick the `BetterCloud` folder.
+5. Refresh SoundCloud.
 
-![Customize panel on a Likes page with two artists picked](screenshots/5-likes.png)
+To update, swap the old folder for the new one and open SoundCloud.
 
-It works by filling a private playlist on your account called "BetterCloud · Likes mix" and playing that. SoundCloud playlists stop at 500 tracks, so that's the most you get in one go.
+"Manifest file is missing"? Go one folder deeper.
 
-### Sound
+## Good to know
 
-Click the sliders icon in the player.
+- Turn the old look or Lite mode off at the bottom of the Sound panel (sliders icon in the player).
+- Shuffling your likes makes a private playlist on your account. 500 songs max, that's SoundCloud's limit.
+- AI hiding goes by what the uploader wrote, so it misses people who don't admit it. Use "…" on a track, then **Hide artist as AI**.
+- Key and BPM take about 20 seconds to show up and can be wrong.
+- Downloads only work if the artist turned them on. It doesn't rip songs.
+- It only talks to SoundCloud and doesn't collect anything.
+- It needs cookies for the account switcher and the dark/light switch. Your logins stay on your computer and it never sees your passwords. Don't use the switcher on a shared computer.
+- No Firefox or phones.
 
-![The Speed, Effects and EQ tabs](screenshots/4-sound.png)
+Something broken? [Tell me here](https://github.com/strellarium/bettercloud/issues) and add a screenshot.
 
-### Hide AI music, and fake badges
+---
 
-Both are in the "…" menu at the top right. Hidden tracks leave a small line behind, so you can still show them.
-
-![AI tracks hidden in search results, with the menu open](screenshots/6-hide-ai.png)
-
-It goes by what the uploader wrote in the title, tags, genre and description. It can't hear AI, so if somebody doesn't admit it, open the "…" on their track and choose **Hide artist as AI**.
-
-The badges are a joke. They only show on your own profile, in your own browser.
-
-### Everything else
-
-| | |
-|---|---|
-| Key and BPM | Play a track for about 20 seconds and its key, Camelot number, BPM and tuning show up next to the queue button. It's an estimate, and sometimes it gets half or double the tempo. |
-| Account switcher | The people icon in the header. Sign in to each account once, then switch without logging out. |
-| Downloads | Only for tracks where the artist turned on SoundCloud's own download. It won't download anything else. |
-| Exporter | Put speed, effects and EQ on audio files from your computer and save them as WAV. |
-| Lite mode | Less animation. Also hides ad slots, promoted tracks, comment faces on waveforms, "Related tracks" and "Who to follow". |
-| Dark and light | Switch in the "…" menu. |
-
-The 2018 look and Lite mode are on to begin with. Both switches are at the bottom of the Sound panel, so you can keep the features and turn the look off.
-
-## Questions
-
-**Is this made by SoundCloud?**
-No. It's an unofficial fan project, not made by, endorsed by or connected to SoundCloud. It also has nothing to do with the software company called BetterCloud.
-
-**Does it collect anything?**
-No. It only talks to SoundCloud, and your settings stay in your browser. All the code is here to read.
-
-**Why does it ask for cookies, downloads and tabs?**
-Cookies are for the account switcher and the dark/light switch. Downloads are for artist-approved downloads. Tabs are for opening the exporter and refreshing SoundCloud after an update.
-
-**Where does the account switcher keep my logins?**
-In the extension's own storage on your computer, as the same login cookies your browser already has. It never sees your passwords. Anyone who can use your browser profile could switch to those accounts, so don't use it on a shared computer.
-
-**Which browsers has it been tested in?**
-Brave on Windows. Chrome and Edge run the same kind of extension, so it should work there, but I haven't tested them. Firefox and phones aren't supported.
-
-**Something looks broken.**
-SoundCloud changes its site often, and that can break things. [Open an issue](https://github.com/strellarium/bettercloud/issues) with a screenshot and the page's address. Cover anything private first.
-
-## Credits
-
-- Made by [strellarium](https://github.com/strellarium) with [Claude](https://claude.com/claude-code), Anthropic's AI, which wrote the code
-- [Overpass](https://github.com/RedHatOfficial/Overpass) by Red Hat and Delve Fonts, the free lookalike of SoundCloud's old font (SIL Open Font License)
-
-The code is licensed under [GPL-3.0](LICENSE). SoundCloud's name and logo belong to SoundCloud. Artist names, pictures and artwork in the screenshots belong to their owners.
+Fan project, not made by SoundCloud, and nothing to do with the company called BetterCloud. Code written with [Claude](https://claude.com/claude-code). Font is [Overpass](https://github.com/RedHatOfficial/Overpass). [GPL-3.0](LICENSE). Music, artwork and the SoundCloud logo belong to their owners.
