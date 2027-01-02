@@ -10,7 +10,7 @@ It's a browser extension. It runs on the normal soundcloud.com, so you keep your
 
 Free. Works in Brave, should work in Chrome and Edge. [How to install](#install)
 
-Just want your likes to load without scrolling? [Get the likes-only version](#just-the-likes-thing)
+Just want your likes to load without scrolling? [There's a switch for that](#just-the-likes-thing)
 
 ![SoundCloud now on the left, BetterCloud on the right](screenshots/before-after.png)
 
@@ -69,9 +69,9 @@ To update, swap the old folder for the new one and open SoundCloud.
 
 ## Just the likes thing
 
-Same SoundCloud, but Likes pages load all the songs by themselves. Nothing else changes, and it doesn't ask for your cookies.
+Click the BetterCloud icon next to the address bar and tick **Only load my likes**. (No icon? It's under the puzzle piece.)
 
-[Download LikesOnly.zip](https://github.com/strellarium/bettercloud/releases/latest/download/LikesOnly.zip) and install it the same way, just pick the `LikesOnly` folder. You don't need it if you have BetterCloud.
+Everything else turns off and SoundCloud looks normal, but Likes pages still load all the songs by themselves. Untick it to get the rest back.
 
 ## Good to know
 
