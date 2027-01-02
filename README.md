@@ -10,6 +10,8 @@ It's a browser extension. It runs on the normal soundcloud.com, so you keep your
 
 Free. Works in Brave, should work in Chrome and Edge. [How to install](#install)
 
+Just want your likes to load without scrolling? [Get the likes-only version](#just-the-likes-thing)
+
 ![SoundCloud now on the left, BetterCloud on the right](screenshots/before-after.png)
 
 <details>
@@ -65,10 +67,17 @@ To update, swap the old folder for the new one and open SoundCloud.
 
 "Manifest file is missing"? Go one folder deeper.
 
+## Just the likes thing
+
+Same SoundCloud, but Likes pages load all the songs by themselves. Nothing else changes, and it doesn't ask for your cookies.
+
+[Download LikesOnly.zip](https://github.com/strellarium/bettercloud/releases/latest/download/LikesOnly.zip) and install it the same way, just pick the `LikesOnly` folder. You don't need it if you have BetterCloud.
+
 ## Good to know
 
 - Turn the old look or Lite mode off at the bottom of the Sound panel (sliders icon in the player).
 - Got thousands of likes? The first 1000 or so show up by themselves, the rest as you scroll. Drawing all of them would freeze the page.
+- Page empty except for the top bar and player? SoundCloud does that sometimes. Since 1.17.1 BetterCloud gets past it or reloads the page for you.
 - Shuffling your likes makes a private playlist on your account. 500 songs max, that's SoundCloud's limit.
 - AI hiding goes by what the uploader wrote, so it misses people who don't admit it. Use "…" on a track, then **Hide artist as AI**.
 - Key and BPM take about 20 seconds to show up and can be wrong.
