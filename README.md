@@ -12,34 +12,19 @@
 > [!NOTE]
 > **Heads up:** this thing gets a little janky sometimes. I push out fixes as often as I can. Something broken, got an idea, or just want to talk? Hit me up:
 >
-> <a href="https://x.com/EdehEstrella"><img src="screenshots/icon-twitter.svg" height="22" align="top" alt="Twitter"></a> [**@EdehEstrella**](https://x.com/EdehEstrella) on Twitter &nbsp;&nbsp; <a href="#readme"><img src="screenshots/icon-discord.svg" height="22" align="top" alt="Discord"></a> **@edeh** on Discord
+> <a href="https://x.com/EdehEstrella"><img src="screenshots/icon-twitter.svg" height="24" align="top" alt="Twitter"></a> [**@EdehEstrella**](https://x.com/EdehEstrella) on Twitter &nbsp;&nbsp; <a href="#readme"><img src="screenshots/icon-discord.svg" height="24" align="top" alt="Discord"></a> **@edeh** on Discord
 
 <p align="center">
   <a href="https://github.com/strellarium/BetterCloud/releases/latest/download/BetterCloud.zip"><img src="screenshots/download.png" height="52" alt="Download BetterCloud"></a>
 </p>
 
-<table align="center">
-  <tr>
-    <th>Works in</th>
-    <th>Price</th>
-    <th>Virus scan</th>
-  </tr>
-  <tr>
-    <td>
-      <a href="#install"><img src="screenshots/browser-brave.png" height="22" align="top" alt="Brave"></a> &nbsp;<b>Brave</b>, what I use<br>
-      <a href="#install"><img src="screenshots/browser-chrome.png" height="22" align="top" alt="Chrome"></a> &nbsp;<b>Chrome</b>, should work<br>
-      <a href="#install"><img src="screenshots/browser-edge.png" height="22" align="top" alt="Edge"></a> &nbsp;<b>Edge</b>, should work
-    </td>
-    <td>
-      <a href="#install"><img src="screenshots/icon-free.svg" height="22" align="top" alt="Free"></a> &nbsp;<b>Free</b><br>
-      No sign up
-    </td>
-    <td>
-      <a href="https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c"><img src="screenshots/icon-scan.svg" height="22" align="top" alt="Virus scan"></a> &nbsp;<b>Clean, 0 of 65</b><br>
-      <a href="https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c">See the report</a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="#install"><img src="screenshots/browser-brave.png" height="24" align="top" alt="Brave"></a> Brave &nbsp;&nbsp;
+  <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> Chrome &nbsp;&nbsp;
+  <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> Edge<br>
+  I use it in Brave. Chrome and Edge should work too.<br>
+  Free, no sign up. <a href="https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c">VirusTotal: 0 of 65</a>
+</p>
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·
@@ -60,9 +45,9 @@
 
 | Browser | Paste this |
 |---|---|
-| <a href="#install"><img src="screenshots/browser-brave.png" height="20" align="top" alt="Brave"></a> **Brave** | `brave://extensions` |
-| <a href="#install"><img src="screenshots/browser-chrome.png" height="20" align="top" alt="Chrome"></a> **Chrome** | `chrome://extensions` |
-| <a href="#install"><img src="screenshots/browser-edge.png" height="20" align="top" alt="Edge"></a> **Edge** | `edge://extensions` |
+| <a href="#install"><img src="screenshots/browser-brave.png" height="24" align="top" alt="Brave"></a> **Brave** | `brave://extensions` |
+| <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> **Chrome** | `chrome://extensions` |
+| <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> **Edge** | `edge://extensions` |
 
 **3. Turn on Developer mode**, top right.
 
