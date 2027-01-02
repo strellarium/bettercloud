@@ -1,6 +1,7 @@
 // BetterCloud download button — only for tracks whose artist allows downloads on SoundCloud.
 // Shown on single-track pages and album/playlist pages. Never on likes, profiles or feeds.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const send = (msg) => new Promise((res) => {
     try { chrome.runtime.sendMessage(msg, (r) => res(r || {})); } catch (e) { res({ ok: false, error: String(e) }); }
   });

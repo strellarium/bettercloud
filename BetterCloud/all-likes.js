@@ -3,7 +3,7 @@
 // draw the rows in short bites, shorter while you scroll or click. If SoundCloud changes its code, this quietly does
 // nothing and the page scrolls like it always did.
 (() => {
-  if (window.__bcAllLikes) return;                 // the likes-only version is installed too
+  if (window.__bcAllLikes) return;                 // the old separate LikesOnly extension is installed too
   window.__bcAllLikes = true;
   const PAGE = 200, MAX_NODES = 120000;            // about 1000 rows, or 2800 tiles; the rest draws as you scroll
   const onLikes = () => /^\/[^/]+\/likes\/?$/.test(location.pathname);

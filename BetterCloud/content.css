@@ -280,3 +280,8 @@ html:not(.scfx-classic) .fullHero__info > .bc-kd { background: rgba(0,0,0,.65); 
   height: 26px; padding: 0 12px; border: 0; border-radius: var(--u-r); cursor: pointer;
   background: var(--u-on); color: var(--u-on-ink); font: inherit; font-weight: var(--u-w);
 }
+/* Count while all likes load, in "Only load my likes" mode (mode.js) */
+#bc-likes-count {
+  position: fixed; z-index: 2147483000; left: 16px; bottom: 64px; padding: 8px 12px; pointer-events: none;
+  background: var(--u-bg); color: var(--u-ink); border-radius: var(--u-r); box-shadow: var(--u-shadow); font-size: 13px; line-height: 18px;
+}

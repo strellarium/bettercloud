@@ -5,6 +5,7 @@
 // again we splice our effect chain in front of every AudioContext's speakers:
 // anything that connects to ctx.destination is redirected into our chain first.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const state = {
     speed: 1, preservePitch: false,
     bass: 0,        // dB, 0..15

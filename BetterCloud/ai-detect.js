@@ -5,6 +5,7 @@
 // Traps it avoids: "suno" is Hindi for "listen", "ai" is Vietnamese for "who" and also a Japanese
 // singer's name, and plenty of people write "no AI used".
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const TOOLS = "suno|udio|eleven ?music|riffusion|mureka|sonauto|musicgen|stable ?audio";
   const NOT_AI = /\b(?:no|not|non|never|without|zero|anti|against|isn['’]?t|wasn['’]?t|fuck|hate|stop|ban|0 ?%)[\s-]+(?:an?\s+|any\s+|made\s+(?:by|with)\s+|generated\s+(?:by|with)\s+|use\s+of\s+|using\s+)*a\.?i\b\.?(?:[\s-]+(?:generated|made|music|songs?|slop|used|was used|involved))?|\bai[\s-]free\b/gi;
 

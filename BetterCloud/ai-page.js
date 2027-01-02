@@ -2,6 +2,7 @@
 // Tags and descriptions aren't on the page itself, so this reads the replies SoundCloud's own
 // requests get. It makes no requests, and does nothing at all while "Hide AI music" is off.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   let on = null;                 // null until the extension says whether hiding is on
   let waiting = [];              // replies that arrived before we knew
   const sent = new Set();

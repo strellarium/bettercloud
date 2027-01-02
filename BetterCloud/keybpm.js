@@ -1,6 +1,7 @@
 // BetterCloud: show detected key · Camelot · BPM · tuning (Hz) next to a track's upload date.
 // Results come from page-hook.js (it listens while the track plays) and are remembered per track.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const STORE = "bcKeyBpm";
   const MAX = 3000;               // remember up to this many tracks
   let known = {};                 // path -> { key, camelot, bpm, tuningHz, at }

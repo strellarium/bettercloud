@@ -1,6 +1,7 @@
 // "Customize" on a Likes page: pick artists, genre, length and more, choose an order, press play.
 // content.js owns the button and starts the playlist; page-hook.js reads the likes and builds it.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const L = globalThis.__bcLikes;
   if (!L) return;
   const KEY = "bcLikesMix";

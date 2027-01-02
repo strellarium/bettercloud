@@ -2,6 +2,7 @@
 //  1. Hide AI music – hides tracks whose uploader says they're AI, plus artists you mark yourself.
 //  2. Fake badges   – just for fun. Drawn in this browser only; nobody else ever sees them.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const KEY = "bcExtras";
   const DEFAULTS = { hideAi: true, aiArtists: {}, notAi: {}, badges: {}, custom: "", me: "" };
   let s = { ...DEFAULTS };

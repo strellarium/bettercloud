@@ -1,6 +1,7 @@
 // BetterCloud on soundcloud.com: Sound popover in the player bar (speed, effects, EQ),
 // in-page shuffle, lite mode, classic look.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const PRESETS = [
     { label: "Normal", speed: 1 },
     { label: "Sped up", speed: 1.25 },

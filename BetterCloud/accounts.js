@@ -1,5 +1,6 @@
 // BetterCloud account switcher: a header button with a menu, styled like SoundCloud's own.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const send = (msg) => new Promise((res) => {
     try { chrome.runtime.sendMessage(msg, (r) => res(r || {})); } catch (e) { res({ ok: false, error: String(e) }); }
   });

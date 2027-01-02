@@ -1,6 +1,7 @@
 // BetterCloud theme: Dark / Light only (SoundCloud's own setting), shown in the "…" menu.
 // No colour recolouring — that was removed because it made the site laggy.
 (() => {
+  if (globalThis.__bcLikesOnly) return;   // mode.js
   const root = document.documentElement;
 
   // Clean up anything an older version left behind.
