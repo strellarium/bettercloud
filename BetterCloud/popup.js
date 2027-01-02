@@ -14,7 +14,13 @@ document.getElementById("reset").onclick = () => { s.speed = 1; save(); };
 document.getElementById("export").onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("exporter.html") });
 
 // Only load my likes: mode.js does the work and refreshes open SoundCloud tabs.
-const only = document.getElementById("only"), rest = document.getElementById("rest");
-const showOnly = (v) => { only.checked = v; rest.hidden = v; };
+// The menu stays the same either way; what doesn't work meanwhile is greyed out. The exporter is its own page, so it always works.
+const only = document.getElementById("only"), about = document.getElementById("about");
+const showOnly = (v) => {
+  only.checked = v;
+  for (const el of document.querySelectorAll(".sound")) el.classList.toggle("dim", v);
+  for (const el of [speed, keep, document.getElementById("reset")]) el.disabled = v;
+  about.textContent = v ? "Speed, themes and the rest are off. Untick this to get them back." : "Loads all your likes and turns off the rest of BetterCloud.";
+};
 chrome.storage.local.get("bcLikesOnly", (r) => showOnly(!!r.bcLikesOnly));
 only.addEventListener("change", () => { showOnly(only.checked); chrome.storage.local.set({ bcLikesOnly: only.checked }); });
