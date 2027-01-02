@@ -23,7 +23,7 @@
   <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> Chrome &nbsp;&nbsp;
   <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> Edge<br>
   I use it in Brave. Chrome and Edge should work too.<br>
-  Free, no sign up. <a href="https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c">VirusTotal: 0 of 65 (v1.19.0)</a>
+  Free, no sign up. <a href="https://www.virustotal.com/gui/file/c1a7212df7a582fa088957509fd5499da75b79e2b47aafc085343df22cece945">VirusTotal: 0 of 65 (v1.19.1)</a>
 </p>
 
 <p align="center">
@@ -126,7 +126,7 @@ Everything else turns off and SoundCloud looks normal, but Likes pages still loa
 
 ## Is it safe?
 
-- **Scanned:** **0 out of 65** antivirus scanners on VirusTotal flagged the **v1.19.0** download. [**See the full report**](https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c), or [scan it yourself](https://www.virustotal.com/gui/home/upload).
+- **Scanned:** **0 out of 65** antivirus scanners on VirusTotal flagged the **v1.19.1** download. [**See the full report**](https://www.virustotal.com/gui/file/c1a7212df7a582fa088957509fd5499da75b79e2b47aafc085343df22cece945), or [scan it yourself](https://www.virustotal.com/gui/home/upload).
 - **Collects nothing.** It only talks to SoundCloud.
 - **Never sees your passwords.** It needs cookies for the account switcher, and your logins stay on your computer. Don't use the switcher on a shared computer.
 - **All the code is here** for anyone to read.
