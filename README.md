@@ -69,6 +69,8 @@ To update, swap the old folder for the new one and open SoundCloud.
 
 ## Just the likes thing
 
+![Only load my likes switched on, 423 likes loaded](screenshots/8-likes-only.png)
+
 Click the BetterCloud icon next to the address bar and tick **Only load my likes**. (No icon? It's under the puzzle piece.)
 
 Everything else turns off and SoundCloud looks normal, but Likes pages still load all the songs by themselves. Untick it to get the rest back.
