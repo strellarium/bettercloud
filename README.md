@@ -29,7 +29,7 @@ Just want your likes to load without scrolling? [There's a switch for that](#jus
 
 - The 2018 look, light or dark
 - All your likes load by themselves. No more scrolling down forever
-- Shuffle that plays all your likes, not just the ones that loaded
+- Shuffle that plays all your likes, old ones too. SoundCloud's own shuffle button only mixes the next 100 songs, so that's fixed as well
 - Speed, bass, reverb, 8D and an EQ
 - A switch that hides AI music
 - Key and BPM of the song you're on
@@ -73,7 +73,7 @@ To update, swap the old folder for the new one and open SoundCloud.
 
 Click the BetterCloud icon next to the address bar and tick **Only load my likes**. (No icon? It's under the puzzle piece.)
 
-Everything else turns off and SoundCloud looks normal, but Likes pages still load all the songs by themselves. Untick it to get the rest back.
+Everything else turns off and SoundCloud looks normal, but Likes pages still load all the songs by themselves, and shuffle goes through all of them. Untick it to get the rest back.
 
 ## Good to know
 
