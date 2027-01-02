@@ -1,6 +1,6 @@
 ![BetterCloud](screenshots/banner.png)
 
-# BetterCloud
+# BetterCloud: Enhanced SoundCloud Experience
 
 I got tired of the new SoundCloud, so I put the old one back.
 
