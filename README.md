@@ -26,6 +26,7 @@ Free. Works in Brave, should work in Chrome and Edge. [How to install](#install)
 ## What you get
 
 - The 2018 look, light or dark
+- All your likes load by themselves. No more scrolling down forever
 - Shuffle that plays all your likes, not just the ones that loaded
 - Speed, bass, reverb, 8D and an EQ
 - A switch that hides AI music
@@ -67,6 +68,7 @@ To update, swap the old folder for the new one and open SoundCloud.
 ## Good to know
 
 - Turn the old look or Lite mode off at the bottom of the Sound panel (sliders icon in the player).
+- Got thousands of likes? The first 1000 or so show up by themselves, the rest as you scroll. Drawing all of them would freeze the page.
 - Shuffling your likes makes a private playlist on your account. 500 songs max, that's SoundCloud's limit.
 - AI hiding goes by what the uploader wrote, so it misses people who don't admit it. Use "…" on a track, then **Hide artist as AI**.
 - Key and BPM take about 20 seconds to show up and can be wrong.
