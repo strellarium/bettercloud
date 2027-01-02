@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterCloud",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "A better SoundCloud: speed & pitch, effects, true shuffle, account switching, artist-approved downloads, a faster page and a classic dark look.",
   "permissions": [
     "storage",
@@ -36,7 +36,8 @@
       "js": [
         "page-hook.js",
         "ai-detect.js",
-        "ai-page.js"
+        "ai-page.js",
+        "all-likes.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"

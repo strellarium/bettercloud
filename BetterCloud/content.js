@@ -603,6 +603,14 @@
     } finally { busy = false; bar.classList.remove("scfx-loading"); }
   }
 
+  // all-likes.js loads the rest of the page's list; say how far it is.
+  addEventListener("message", (e) => {
+    if (e.source !== window || !e.data || e.data.__scfx !== "likes-all" || busy || !likesOwner()) return;
+    const text = e.data.done ? e.data.n + " likes loaded" : "Loading all likes… " + e.data.n;
+    status.textContent = text;
+    if (e.data.done) setTimeout(() => { if (status.textContent === text) status.textContent = ""; }, 4000);
+  });
+
   globalThis.__bcLikes = { button: q(".scfx-mix"), owner: likesOwner, play: playLikes, ask: askPage, error: likesError };   // for likes.js
 
   // After the jump: press play on the BetterCloud playlist (or the skipped track you asked for).
