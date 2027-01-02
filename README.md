@@ -134,7 +134,7 @@ Everything else turns off and SoundCloud looks normal, but Likes pages still loa
 ## Good to know
 
 - **Turn the old look or Lite mode off** at the bottom of the Sound panel (sliders icon in the player).
-- **Got thousands of likes?** The first 1000 or so show up by themselves, the rest as you scroll. Drawing all of them would freeze the page.
+- **Got thousands of likes?** They all load, it just takes a minute or two. You can scroll and play stuff while it does.
 - **Page empty except for the top bar and player?** SoundCloud does that sometimes. Since 1.17.1 BetterCloud gets past it or reloads the page for you.
 - **Shuffling your likes** makes a private playlist on your account. 500 songs max, that's SoundCloud's limit.
 - **AI hiding** goes by what the uploader wrote, so it misses people who don't admit it. Use "…" on a track, then **Hide artist as AI**.
