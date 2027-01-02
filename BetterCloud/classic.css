@@ -92,7 +92,9 @@ html.scfx-classic :is(h1, h2, h3, h4, .sc-text-h1, .sc-text-h2, .sc-text-h3, .sc
 
 /* ---------- 2. Page: one content column on a quiet background ---------- */
 html.scfx-classic #app > .l-container.l-content { background: var(--c-card); box-sizing: border-box; }
-html.scfx-classic:not([data-bc-page="messages"]) #app > .l-container.l-content { min-height: 100vh; }   /* SoundCloud measures Messages itself */
+/* Messages: SoundCloud measures it itself. Framed pages (your own tracks, Upload, Artist Studio…): the middle stays empty and the real
+   page is a frame under #app that gets the height left over, so a tall middle squeezes it to nothing: a blank page. */
+html.scfx-classic:not([data-bc-page="messages"]) body:not(.crossfade-iframe-active, :has(> .webiIframeV2Layout:not(.sc-hidden))) > #app > .l-container.l-content { min-height: 100vh; }
 /* every SoundCloud divider line goes; spacing does the separating */
 html.scfx-classic :is(.sc-border-light, .sc-border-light-bottom, .sc-border-light-top, .sc-border-light-left, .sc-border-light-right,
   .userInfoBar, .profileTabs, .infoStats, .sidebarHeader, .sidebarModule, .l-footer, .l-main, .l-about-left, .commentsList__item,

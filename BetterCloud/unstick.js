@@ -7,10 +7,15 @@
   const EXTRAS = 2500;
   const KEY = "bcUnstuck", GIVE_UP = 15000;         // ms of nothing before reloading (SoundCloud's own limit is 10000 per request)
   const KEEP = 120000;                              // don't reload the same page by itself twice within this
+  const bare = (c) => !c.querySelector("img, canvas, iframe, form, .loading") && !c.textContent.trim();
+  // Your own tracks, Upload, Artist Studio and some others come in a frame laid over the page, with #content left empty on
+  // purpose. Those used to count as stuck, so a page that was fine got reloaded after 15 seconds (fixed in 1.19.1).
+  const frame = () => document.querySelector("body > iframe.webiIframe:not(.sc-hidden)");
   const empty = () => {
     const c = document.getElementById("content");
-    return !!c && !c.querySelector("img, canvas, iframe, form, .loading") && !c.textContent.trim();
+    return !!c && bare(c) && !frame();
   };
+  const frameEmpty = (f) => { try { const b = f.contentDocument.body; return !b || (bare(b) && !b.querySelector("svg, video, [role=progressbar]")); } catch (_) { return false; } };
 
   const PRICES = /\/payments\/quotations\//, SHOP = /^\s*\{"query":"query (TippingConfig|UserShopVisibility|UserPaidDownloadsVisibility)\b/;
   const buying = () => /^\/(checkout|go|pro|plans|upgrade)\b/.test(location.pathname);
@@ -52,6 +57,11 @@
   setInterval(() => {
     if (location.pathname !== path) { path = location.pathname; since = performance.now(); done = false; seen = 0; unask(); }
     if (done || document.hidden) return;
+    const f = frame();
+    if (f && frameEmpty(f)) {                       // a heavy page of its own: give it 30 seconds, then only ask
+      if (!note && performance.now() - since > GIVE_UP * 2 && navigator.onLine) ask();
+      return;
+    }
     if (!empty()) { done = true; unask(); return; }
     if (note) return;                               // asked already: it's up to them now
     if (++seen < 3 || performance.now() - since < GIVE_UP || !navigator.onLine) return;   // a tab you just opened gets a moment first
