@@ -64,7 +64,7 @@
 
   function scan() {
     if (!ready) return;
-    for (const el of document.querySelectorAll(`${ROWS}, ${TILES}`)) {
+    for (const el of document.querySelectorAll(`:is(${ROWS}, ${TILES}):not(.bc-later)`)) {   // .bc-later: all-likes.js hasn't built it yet
       if (!s.hideAi) { if (el.classList.contains("bc-ai-row") || el.classList.contains("bc-ai-tile")) restore(el); continue; }
       const a = [...el.querySelectorAll(TRACK_LINK)].find((x) => isTrackPath(pathOf(x.getAttribute("href") || "")));
       if (!a) continue;

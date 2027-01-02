@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterCloud",
-  "version": "1.19.1",
+  "version": "1.19.2",
   "description": "A better SoundCloud: speed & pitch, effects, true shuffle, account switching, artist-approved downloads, a faster page and a classic dark look.",
   "permissions": [
     "storage",

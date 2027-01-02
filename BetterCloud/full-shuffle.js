@@ -9,7 +9,97 @@
   const onList = () => /^\/[^/]+\/(likes|sets\/[^/]+)(\/s-[^/]+)?\/?$/.test(location.pathname) || /^\/discover\/sets\//.test(location.pathname);
   const random = (n) => crypto.getRandomValues(new Uint32Array(1))[0] % n;
   let player = null;                                // SoundCloud's play manager
+  let Events = null, Item = null, canPlay = null;   // its event functions, queue item and "may this be played" filter
 
+  // To play song 2500 of a list SoundCloud reads the list from song 1 until it finds it, opening every playlist on the
+  // way, and plays nothing until then. This makes the same two streams, but starts at the song itself.
+  function fromHere(source, start, context, first, options) {
+    if (!Events || !Item || !start || options && options.excludeStartingSound) return null;
+    const at = (i) => (source.audibleAt || source.at).call(source, i);
+    const isList = (a) => /^(system-)?playlist$/.test(a.resource_type), closed = (a) => isList(a) && !a.attrExists("tracks");
+    let here = -1, inside = [];
+    for (let i = 0; i < source.length; i++) {
+      const a = at(i);
+      if (!a || a !== start && (!isList(a) || closed(a))) continue;
+      const sounds = a === start ? [a] : a.getSounds(), k = sounds.indexOf(start);
+      if (k >= 0) { here = i; inside = [sounds.slice(k), sounds.slice(0, k).reverse()]; break; }
+    }
+    if (here < 0) return null;
+    const allowed = canPlay ? canPlay.createSoundFilter() : () => true;
+
+    function stream(step, sounds) {
+      let pos = here, n = step > 0 ? first || 0 : -1, buf = [], paused = true, busy = false, going = false, ended = false, gone = false, fails = 0, timer = 0;
+      const fill = (list, i) => { const meta = source.getQueueMetadataAt(i); for (const sound of list) if (allowed(sound, meta)) buf.push({ sound, meta }); };
+      fill(sounds, here);
+      const again = () => { busy = false; go(); };
+      const hold = (ms, done) => { busy = true; timer = setTimeout(done, ms); };
+      function end() { ended = true; me.trigger("end"); }
+      function go() {
+        if (going || busy || gone || ended) return;
+        going = true;
+        const t = performance.now();
+        try {
+          while (!paused && !busy && !gone && !ended) {
+            if (buf.length) {
+              const { sound, meta } = buf.shift();
+              const item = new Item({}, { contextSnapshot: context, originalModel: meta.originalModel, queryPosition: meta.queryPosition, sound, sourceInfo: meta.sourceInfo, index: n });
+              n += step;
+              item.release();
+              me.trigger("data", item);
+              if (performance.now() - t > 30) hold(0, again);       // reading thousands at once would freeze the page
+              continue;
+            }
+            const i = pos + step;
+            if (i < 0) { end(); break; }
+            if (i >= source.length) {
+              if (source.isFullyPopulated()) { end(); break; }
+              busy = true;
+              source.fetch({ reset: false, remove: false }).then(() => { fails = 0; again(); }, () => { if (++fails > 2) { busy = false; if (!gone) end(); } else hold(2000, again); });
+              break;
+            }
+            const a = at(i);
+            if (a && closed(a) && !a.__bcTried) {                    // one try, 6 s at most; a playlist that won't open is skipped
+              busy = true;
+              let over = false;
+              const done = () => { if (over) return; over = true; clearTimeout(late); a.__bcTried = true; setTimeout(() => { a.__bcTried = false; }, 60000); again(); }, late = setTimeout(done, 6000);
+              a.fetch().then(done, done);
+              break;
+            }
+            pos = i;
+            if (a && !closed(a)) fill(isList(a) ? (step > 0 ? a.getSounds() : a.getSounds().slice().reverse()) : [a], i);
+          }
+        } finally { going = false; }
+      }
+      const added = (m) => { if (source.indexOf(m) <= pos) pos++; }, removed = (m, c, o) => { if (o.index <= pos) pos--; };
+      source.on("add", added).on("remove", removed);
+      const me = Object.assign({}, Events, {
+        pause() { paused = true; },
+        resume() { paused = false; go(); },
+        isEnded: () => ended,
+        peek() { if (buf[0]) return { sound: buf[0].sound, metadata: buf[0].meta }; const a = pos + step >= 0 && pos + step < source.length && at(pos + step); return a && !isList(a) ? { sound: a, metadata: source.getQueueMetadataAt(pos + step) } : undefined; },
+        shuffle() {}, unshuffle: () => []
+      });
+      return { stream: me, dispose() { if (gone) return; gone = true; clearTimeout(timer); source.off("add", added).off("remove", removed); me.off(); if (!--open) source.release(); } };
+    }
+    let open = 2;
+    source.hold();
+    const next = stream(1, inside[0]), prev = stream(-1, inside[1]);
+    return { next, prev, dispose() { next.dispose(); prev.dispose(); } };
+  }
+
+  // A second press before the first song was found crashed the player, and from then on nothing played until a reload.
+  function steady() {
+    const own = player.playSource;
+    player.playSource = function () {
+      const current = player.getCurrentQueueItem;
+      if (current.call(player)) return own.apply(this, arguments);
+      const nobody = { explicit: false, enablePreloading() {}, disablePreloading() {} };
+      player.getCurrentQueueItem = function () { return current.call(player) || nobody; };
+      try { return own.apply(this, arguments); } finally { player.getCurrentQueueItem = current; }
+    };
+  }
+
+  // With shuffle: both streams go into one pool.
   function widen(out, list) {
     const N = out.next.stream, P = out.prev.stream;
     const bare = (s) => { const c = Object.assign({}, s); delete c._events; delete c._listeners; delete c._listenTo; delete c._listenId; return c; };
@@ -159,11 +249,20 @@
         const src = Function.prototype.toString.call(req.m[k]);
         if (src.length < 3000 && src.includes("createSoundFilter()") && src.includes("queryPosition") && src.includes("contextSnapshot")) reader = req.c[k];
       } else if (typeof x === "object" && typeof x.toggleShuffle === "function" && typeof x.getQueue === "function" && typeof x.pullNext === "function") player = x;
+      else if (typeof x === "object" && x.Events && x.Collection && x.Model) Events = x.Events;
     }
     if (!reader || !player) return false;
+    try {
+      const src = Function.prototype.toString.call(req.m[reader.i]), item = /new\(?\s*\w\((\d+)\)\)?\(\{\},/.exec(src), filter = /\w\((\d+)\)\.createSoundFilter/.exec(src);
+      if (item) Item = req(+item[1]);
+      if (filter) canPlay = req(+filter[1]);
+    } catch (_) {}
+    try { steady(); } catch (_) {}
     const own = reader.exports;
     reader.exports = function (source, start, context, size) {
-      const out = own.apply(this, arguments);
+      let out = null;
+      try { if (onList() && size > 1 && source && typeof source.isFullyPopulated === "function" && typeof source.fetch === "function") out = fromHere(source, start, context, arguments[4], arguments[5]); } catch (_) { out = null; }
+      if (!out) out = own.apply(this, arguments);
       try {                                         // size 1 is autoplay after the list; that one stays as it is
         if (onList() && size > 1 && source && (typeof source.isFullyPopulated === "function" || /playlist/.test(source.resource_type)) && out.next.stream.unshuffle && out.prev.stream.resume) return widen(out, source);
       } catch (_) {}
