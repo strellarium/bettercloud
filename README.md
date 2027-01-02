@@ -122,7 +122,7 @@ Click the people icon at the top and pick one. To add another, hit **Add another
 
 Click the BetterCloud icon next to the address bar and tick **Only load my likes**. (No icon? It's under the puzzle piece.)
 
-Everything else turns off and SoundCloud looks normal, but Likes pages still load all the songs by themselves, and shuffle goes through all of them. Untick it to get the rest back.
+SoundCloud looks normal again, but Likes pages still load all the songs by themselves, and shuffle goes through all of them. Speed and the other stuff is greyed out while it's on. Untick it to get everything back.
 
 ## Is it safe?
 
