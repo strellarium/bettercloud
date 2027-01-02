@@ -23,7 +23,7 @@
   <a href="#install"><img src="screenshots/browser-chrome.png" height="24" align="top" alt="Chrome"></a> Chrome &nbsp;&nbsp;
   <a href="#install"><img src="screenshots/browser-edge.png" height="24" align="top" alt="Edge"></a> Edge<br>
   I use it in Brave. Chrome and Edge should work too.<br>
-  Free, no sign up. <a href="https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c">VirusTotal: 0 of 65</a>
+  Free, no sign up. <a href="https://www.virustotal.com/gui/file/601ffacdffdebb7e60f5acbaa2be2833073d1255436b6a5136950d949c51845c">VirusTotal: 0 of 65 (v1.19.0)</a>
 </p>
 
 <p align="center">
