@@ -15,7 +15,7 @@
 
 <p align="center">
   <b>Free</b> · <b>Works in Brave, should work in Chrome and Edge</b><br>
-  <a href="https://www.virustotal.com/gui/file/a02bca1fcc5735ad84a3f060677d8f400a1d0d31f6f6d496dd09c944cbef7600"><b>VirusTotal: clean, 0 of 65</b></a>
+  <a href="https://www.virustotal.com/gui/file/a02bca1fcc5735ad84a3f060677d8f400a1d0d31f6f6d496dd09c944cbef7600"><b>VirusTotal: 1.18.1 clean, 0 of 65</b></a>
 </p>
 
 <p align="center">
@@ -74,6 +74,7 @@
 ## What you get
 
 - **The 2018 look**, light or dark
+- **Any color you want** instead of the orange
 - **All your likes load by themselves.** No more scrolling down forever
 - **Shuffle that plays all your likes**, old ones too. SoundCloud's own shuffle button only mixes the next 100 songs, so that's fixed as well
 - **Speed, bass, reverb, 8D** and an **EQ**
@@ -82,6 +83,12 @@
 - **An account manager:** stay logged in to all your accounts and switch in two clicks
 - **Lite mode:** less lag, no ad slots or promoted tracks
 - **Fake badges.** Verify yourself, nobody else can see it
+
+### Pick your own color
+
+![The color wheel, and SoundCloud in purple, pink, green and blue](screenshots/9-color.png)
+
+Click **…** at the top right, then **Color**. Hit **Reset** to get the orange back.
 
 ### Shuffle only the artists you want
 
@@ -113,7 +120,7 @@ Everything else turns off and SoundCloud looks normal, but Likes pages still loa
 
 - **Scanned:** **0 out of 65** antivirus scanners on VirusTotal flagged the **v1.18.1** download. [**See the full report**](https://www.virustotal.com/gui/file/a02bca1fcc5735ad84a3f060677d8f400a1d0d31f6f6d496dd09c944cbef7600), or [scan it yourself](https://www.virustotal.com/gui/home/upload).
 - **Collects nothing.** It only talks to SoundCloud.
-- **Never sees your passwords.** It needs cookies for the account switcher and the dark/light switch, and your logins stay on your computer. Don't use the switcher on a shared computer.
+- **Never sees your passwords.** It needs cookies for the account switcher, and your logins stay on your computer. Don't use the switcher on a shared computer.
 - **All the code is here** for anyone to read.
 
 ## Good to know
