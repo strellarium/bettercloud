@@ -49,6 +49,6 @@
 
 #bc-mix .bc-mix-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 #bc-mix .bc-mix-count { font-size: 12px; color: var(--u-sub); }
-#bc-mix .bc-mix-play { flex: none; height: 28px; padding: 0 14px; border: 0; border-radius: var(--u-r); background: var(--u-acc); color: #fff; font-weight: var(--u-w); cursor: pointer; }
-#bc-mix .bc-mix-play:hover { background: #f30; }
+#bc-mix .bc-mix-play { flex: none; height: 28px; padding: 0 14px; border: 0; border-radius: var(--u-r); background: var(--u-acc); color: var(--u-acc-ink); font-weight: var(--u-w); cursor: pointer; }
+#bc-mix .bc-mix-play:hover { background: var(--bc-acc2, #f30); }
 #bc-mix .bc-mix-play:disabled { opacity: .4; cursor: default; }

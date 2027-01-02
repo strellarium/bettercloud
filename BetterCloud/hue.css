@@ -1,0 +1,36 @@
+/* ---------- Your own colour instead of orange (hue.js sets the --bc-* values on <html>) ----------
+   --bc-acc: the picked colour, for filled areas; --bc-ink: text on it.
+   --bc-vis: the same colour made readable as text or a thin line on the dark or light page. */
+html.bc-hue, html.bc-hue .theme-dark { --bc-vis: var(--bc-vis-d); --bc-vis-ink: var(--bc-vis-ink-d); }
+html.bc-hue.bc-mode-light, html.bc-hue .theme-light { --bc-vis: var(--bc-vis-l); --bc-vis-ink: var(--bc-vis-ink-l); }
+html.bc-hue, html.bc-hue :is(.theme-dark, .theme-light) {
+  --special-color: var(--bc-vis); --font-special-color: var(--bc-vis);
+  --button-special-background-color: var(--bc-acc); --button-special-font-color: var(--bc-ink);
+  --button-secondary-selected-font-color: var(--bc-vis); --button-secondary-selected-active-font-color: var(--bc-vis);
+  --button-secondary-selected-hover-font-color: color-mix(in srgb, var(--bc-vis) 60%, transparent);
+  --button-tertiary-selected-font-color: var(--bc-vis); --button-tertiary-selected-active-font-color: var(--bc-vis);
+  --button-tertiary-selected-hover-font-color: color-mix(in srgb, var(--bc-vis) 60%, transparent);
+  --toggle-on-body-color: var(--bc-acc); --toggle-on-body-hover-color: var(--bc-acc);
+  --checkbox-checked-border-color: var(--bc-acc); --checkbox-checked-background-color: var(--bc-acc);
+}
+html.bc-hue svg :is([fill="#F50" i], [fill="#FF5500" i]) { fill: var(--bc-acc); }
+
+/* ---------- The wheel in the "…" menu ---------- */
+.bc-hue-dot { width: 14px; height: 14px; margin: 0 12px 0 auto; border-radius: 50%; background: var(--pick); }
+.bc-hue-pane { padding: 8px 0 4px; }
+.bc-hue-pane[hidden] { display: none; }
+.bc-hue-wheel {
+  position: relative; width: 152px; height: 152px; margin: 0 auto; border-radius: 50%; cursor: crosshair; touch-action: none; user-select: none;
+  background: linear-gradient(rgb(0 0 0 / var(--dim)), rgb(0 0 0 / var(--dim))), radial-gradient(closest-side, #fff, transparent), conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+}
+.bc-hue-wheel span {
+  position: absolute; left: var(--x); top: var(--y); width: 18px; height: 18px; margin: -9px 0 0 -9px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%;
+  background: var(--pick); box-shadow: 0 1px 4px rgba(0,0,0,.5); pointer-events: none;
+}
+.bc-hue-light { display: block; width: 100%; height: 12px; margin: 16px 0 12px; border-radius: 6px; background: linear-gradient(90deg, #000, var(--pick-full)); -webkit-appearance: none; appearance: none; cursor: pointer; }
+.bc-hue-light::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; background: var(--pick); box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.bc-hue-end { display: flex; gap: 8px; }
+.bc-hue-end .bc-hue-hex { flex: 1; min-width: 0; margin: 0; }
+.bc-hue-reset { height: 28px; padding: 0 12px; border: 1px solid var(--u-line); border-radius: var(--u-r); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.bc-hue-reset:hover { background: var(--u-hover); }
+.bc-hue-box :is(.bc-hue-wheel, .bc-hue-light, .bc-hue-reset):focus-visible { outline: 2px solid var(--u-acc); outline-offset: 2px; }

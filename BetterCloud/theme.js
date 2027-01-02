@@ -1,12 +1,9 @@
-// BetterCloud theme: Dark / Light only (SoundCloud's own setting), shown in the "…" menu.
-// No colour recolouring — that was removed because it made the site laggy.
+// BetterCloud theme: Dark / Light (SoundCloud's own setting), shown in the "…" menu. The colour wheel under it is hue.js.
 (() => {
   if (globalThis.__bcLikesOnly) return;   // mode.js
   const root = document.documentElement;
 
   // Clean up anything an older version left behind.
-  root.classList.remove("bc-accent", "bc-tint", "bc-tinted");
-  ["--bc-accent", "--bc-accent-2", "--bc-wave-filter", "--bc-filter", "--bc-unfilter"].forEach((v) => root.style.removeProperty(v));
   try { chrome.storage.local.remove("bcTheme"); } catch (_) {}
 
   // Mirror SoundCloud's own theme on <html> so the 2018 look can follow it.
@@ -19,9 +16,12 @@
   };
   if (document.body) watchBody(); else addEventListener("DOMContentLoaded", watchBody, { once: true });
 
-  async function setMode(mode) {
+  function setMode(mode) {
     try { localStorage.setItem("V2::local::theme", JSON.stringify({ theme: mode })); } catch (_) {}
-    await new Promise((res) => chrome.runtime.sendMessage({ type: "bc:themeMode", mode }, () => res()));
+    // From the page, not chrome.cookies: SoundCloud's cookie isn't marked secure, so an extension with https access never sees it
+    // and would only add a second one next to it. The first line removes such a second one (made before 1.19.0).
+    document.cookie = "sc_theme=; path=/; max-age=0";
+    document.cookie = `sc_theme=${mode}; path=/; domain=.soundcloud.com; max-age=31536000; samesite=lax`;
     location.reload();
   }
 

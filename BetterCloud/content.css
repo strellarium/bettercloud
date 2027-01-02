@@ -5,7 +5,7 @@ html {
   --u-bg: #121212; --u-ink: #fff; --u-sub: #999; --u-line: rgba(255,255,255,.15); --u-hover: #303030;
   --u-field: #262626; --u-field-hover: #303030; --u-track: rgba(255,255,255,.22);
   --u-on: #fff; --u-on-ink: #121212; --u-chip: #303030; --u-chip-ink: #fff;
-  --u-acc: #f50; --u-r: 6px; --u-w: 600; --u-font: inherit; --u-knob: 9px; --u-rule: 1px;
+  --u-acc: var(--bc-vis, #f50); --u-acc-ink: var(--bc-vis-ink, #fff); --u-r: 6px; --u-w: 600; --u-font: inherit; --u-knob: 9px; --u-rule: 1px;
   --u-shadow: 0 8px 24px rgba(0,0,0,.35);
 }
 html.bc-mode-light {
@@ -17,7 +17,7 @@ html.bc-mode-light {
 html.scfx-classic {
   --u-bg: var(--c-card); --u-ink: var(--c-ink); --u-sub: var(--c-sub); --u-line: var(--c-line); --u-hover: var(--c-raise);
   --u-field: transparent; --u-field-hover: var(--c-hover); --u-track: var(--c-track);
-  --u-on: var(--c-orange); --u-on-ink: #fff; --u-chip: var(--c-tag); --u-chip-ink: var(--c-tag-ink);
+  --u-on: var(--c-orange); --u-on-ink: var(--c-on); --u-chip: var(--c-tag); --u-chip-ink: var(--c-tag-ink);
   --u-r: 3px; --u-w: 400; --u-font: var(--c-font); --u-knob: 3px; --u-rule: 0px;
   --u-shadow: 0 2px 6px rgba(0,0,0,.25);
 }
@@ -26,9 +26,9 @@ html.scfx-classic {
 .bc-ctl { position: relative; display: flex; align-items: center; margin-left: 4px; }
 .bc-ctl .bc-ctl-btn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0 !important; }
 .bc-ctl .bc-ctl-btn svg { display: block; }
-.bc-ctl.bc-active .bc-ctl-btn { color: var(--bc-accent, #f50) !important; }
+.bc-ctl.bc-active .bc-ctl-btn { color: var(--u-acc) !important; }
 .bc-ctl .bc-ctl-badge {
-  margin-left: 4px; font-size: 11px; font-weight: var(--u-w); line-height: 1; color: var(--bc-accent, #f50);
+  margin-left: 4px; font-size: 11px; font-weight: var(--u-w); line-height: 1; color: var(--u-acc);
   font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
 }
 
@@ -265,7 +265,7 @@ html:not(.scfx-classic) .fullHero__info > .bc-kd { background: rgba(0,0,0,.65); 
 #scfx-shufbar.scfx-likes.scfx-inline { flex-wrap: wrap; row-gap: 6px; }
 .bc-toast {
   position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 9999;
-  background: var(--u-acc); color: #fff; font: var(--u-w) 14px/20px var(--c-font, sans-serif); padding: 8px 14px; border-radius: var(--u-r);
+  background: var(--u-acc); color: var(--u-acc-ink); font: var(--u-w) 14px/20px var(--c-font, sans-serif); padding: 8px 14px; border-radius: var(--u-r);
   box-shadow: var(--u-shadow);
 }
 

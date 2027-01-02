@@ -284,30 +284,6 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
 });
 
 
-// =====================================================================
-// Theme: flip SoundCloud's own Dark/Light setting (cookie "sc_theme").
-// =====================================================================
-chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
-  if (!msg || msg.type !== "bc:themeMode") return false;
-  (async () => {
-    const mode = msg.mode === "light" ? "light" : "dark";
-    const existing = await chrome.cookies.getAll({ domain: "soundcloud.com", name: "sc_theme" });
-    const base = existing[0];
-    const d = { url: "https://soundcloud.com/", name: "sc_theme", value: mode, path: "/", secure: true,
-                expirationDate: Math.floor(Date.now() / 1000) + 365 * 86400 };
-    if (base && !base.hostOnly) d.domain = base.domain;
-    for (const c of existing) {
-      if (c.domain !== (base && base.domain)) {
-        await chrome.cookies.remove({ url: `https://${c.domain.replace(/^\./, "")}${c.path}`, name: c.name }).catch(() => {});
-      }
-    }
-    await chrome.cookies.set(d);
-    return { ok: true };
-  })().then(reply, (e) => reply({ ok: false, error: String(e) }));
-  return true;
-});
-
-
 // The page does the Likes work itself (same sign-in as the site). If the sign-in
 // cookie is hidden from page scripts, hand it the token so the requests still work.
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {

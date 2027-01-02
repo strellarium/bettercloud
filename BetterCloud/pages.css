@@ -1,7 +1,7 @@
 /* Toolbar popup and exporter page: same palette, font and shapes as the 2018 look. */
 :root {
   color-scheme: dark;
-  --page: #0e0e0e; --card: #181818; --raise: #222; --ink: #e5e5e5; --sub: #999; --line: #383838; --line2: #555; --acc: #f50; --acc2: #f30;
+  --page: #0e0e0e; --card: #181818; --raise: #222; --ink: #e5e5e5; --sub: #999; --line: #383838; --line2: #555; --acc: #f50; --acc2: #f30; --acc-top: #f70; --acc-ink: #fff;
   --font: Interstate, "BC Overpass", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: light) {
@@ -11,7 +11,7 @@
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 14px/20px var(--font); }
 h1, p { margin: 0; font-weight: 400; }
 .bar { display: flex; align-items: center; height: 46px; padding: 0 16px; background: #333; color: #fff; }
-.bar h1 { display: flex; align-items: center; height: 46px; margin-left: -16px; padding: 0 16px; background: linear-gradient(#f70, #f30); font-size: 16px; line-height: 20px; }
+.bar h1 { display: flex; align-items: center; height: 46px; margin-left: -16px; padding: 0 16px; background: linear-gradient(var(--acc-top), var(--acc2)); color: var(--acc-ink); font-size: 16px; line-height: 20px; }
 .row { display: flex; align-items: baseline; justify-content: space-between; }
 .row b { font-size: 24px; line-height: 28px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .note, .sub { color: var(--sub); }
@@ -21,7 +21,7 @@ input { accent-color: var(--acc); margin: 0; }
 input[type="range"] { width: 100%; }
 button { height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--ink); font: 400 12px/24px var(--font); cursor: pointer; }
 button:hover { border-color: var(--line2); }
-button.main { background: var(--acc); border-color: var(--acc); color: #fff; }
+button.main { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
 button.main:hover { background: var(--acc2); }
 button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }

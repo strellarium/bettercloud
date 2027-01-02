@@ -148,16 +148,25 @@
 
   // ================= 2. Fake badges =================
   const TICK = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#38d"/><path d="M11.97 4.7l1.06 1.06-6.53 6.53-3.53-3.53L4.03 7.7l2.47 2.47z" fill="#fff"/></svg>';
-  const star = (c) => `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="${c}"/><path fill="#222" d="m8 3 1.5 3.3 3.6.4-2.7 2.4.8 3.5L8 10.800l-3.200 1.800.8-3.500L2.900 6.700l3.600-.4z"/></svg>`;
+  const SHAPE = {
+    star: "m8 3 1.5 3.3 3.6.4-2.7 2.4.8 3.5L8 10.8l-3.2 1.8.8-3.5L2.9 6.700l3.600-.4z",
+    plus: "M7 3.800h2V7h3.200v2H9v3.200H7V9H3.800V7H7z",
+    cloud: "M4.900 11.400a2.100 2.100 0 0 1-.2-4.200 3.300 3.300 0 0 1 6.300-.5 2.400 2.400 0 0 1 .3 4.700z",
+    bolt: "M9 2.600 4.300 9h3l-.5 4.400 4.900-6.500H8.600z",
+    one: "M7.200 3.900 5.200 5.300v1.800l1.900-1v6h1.900V3.900z",
+    gem: "M5.300 4.200h5.400l2.200 2.700L8 12.600 3.100 6.900z",
+    crown: "M3.400 5.300 5.900 7.300 8 3.900l2.100 3.400 2.500-2-.9 5.900H4.300z"
+  };
+  const icon = (color, d = SHAPE.star) => `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="8" style="fill:${color}"/><path style="fill:${color.startsWith("var") ? "var(--bc-ink, #222)" : "#222"}" d="${d}"/></svg>`;
   const BADGES = [
     { id: "verified", name: "Verified" },
-    { id: "pro", name: "Artist Pro", color: "#cfb25d" },
-    { id: "goplus", name: "Go+", color: "#f50" },
-    { id: "staff", name: "SoundCloud Staff", color: "#f76" },
-    { id: "buzzing", name: "Buzzing", color: "#f7b500" },
-    { id: "og", name: "Day One", color: "#9ad" },
-    { id: "diamond", name: "Diamond", color: "#7fe3f0" },
-    { id: "goat", name: "GOAT", color: "#b78cff" }
+    { id: "pro", name: "Artist Pro", color: "#cfb25d", d: SHAPE.star },
+    { id: "goplus", name: "Go+", color: "var(--bc-acc, #f50)", d: SHAPE.plus },
+    { id: "staff", name: "SoundCloud Staff", color: "#f76", d: SHAPE.cloud },
+    { id: "buzzing", name: "Buzzing", color: "#f7b500", d: SHAPE.bolt },
+    { id: "og", name: "Day One", color: "#9ad", d: SHAPE.one },
+    { id: "diamond", name: "Diamond", color: "#7fe3f0", d: SHAPE.gem },
+    { id: "goat", name: "GOAT", color: "#b78cff", d: SHAPE.crown }
   ];
 
   // Who am I? The header links to your own profile when you're signed in.
@@ -196,11 +205,11 @@
       const t = document.createElement("span"); t.className = "bc-badge bc-badge-tick"; t.title = "Verified (only you can see this)"; t.innerHTML = TICK; name.append(t);
     }
     const row = document.createElement("div"); row.className = "bc-badges";
-    const add = (text, color) => {
+    const add = (text, color, d) => {
       const b = document.createElement("span"); b.className = "bc-badge"; b.title = "Only you can see this";
-      b.innerHTML = star(color); b.append(text); row.append(b);
+      b.innerHTML = icon(color, d); b.append(text); row.append(b);
     };
-    BADGES.forEach((b) => { if (b.id !== "verified" && s.badges[b.id] && !(b.id === "pro" && box.querySelector(".creatorBadge__container"))) add(b.name, b.color); });
+    BADGES.forEach((b) => { if (b.id !== "verified" && s.badges[b.id] && !(b.id === "pro" && box.querySelector(".creatorBadge__container"))) add(b.name, b.color, b.d); });
     if (s.custom) add(s.custom, "#fff");
     if (row.childElementCount) box.append(row);
   }
@@ -208,14 +217,14 @@
   // ================= "…" menu =================
   let badgesOpen = false;
   (globalThis.__bcMenu = globalThis.__bcMenu || []).push((ul) => {
-    const check = (id, label, on, tip) => `<li><label class="bc-x-row" title="${tip}"><span>${label}</span><input type="checkbox" data-x="${id}"${on ? " checked" : ""}><i aria-hidden="true"></i></label></li>`;
+    const check = (id, label, on, tip, pic = "") => `<li><label class="bc-x-row" title="${tip}">${pic}<span>${label}</span><input type="checkbox" data-x="${id}"${on ? " checked" : ""}><i aria-hidden="true"></i></label></li>`;
     const box = document.createElement("li");
     box.className = "bc-x";
     box.innerHTML = `<ul>
       ${check("hideAi", "Hide AI music", s.hideAi, "Hides tracks whose uploader says they are AI-made, and artists you mark as AI")}
       <li><button type="button" class="bc-x-row bc-x-more" aria-expanded="${badgesOpen}"><span>Fake badges</span><b aria-hidden="true"></b></button></li>
       <li class="bc-x-badges"${badgesOpen ? "" : " hidden"}><ul>
-        ${BADGES.map((b) => check("b:" + b.id, b.name, s.badges[b.id], "Shown on your own profile, in this browser only")).join("")}
+        ${BADGES.map((b) => check("b:" + b.id, b.name, s.badges[b.id], "Shown on your own profile, in this browser only", b.color ? icon(b.color, b.d) : TICK)).join("")}
         <li><input type="text" class="bc-x-custom" maxlength="24" placeholder="Your own badge…" aria-label="Your own badge"></li>
         <li class="bc-x-note"></li>
       </ul></li></ul>`;

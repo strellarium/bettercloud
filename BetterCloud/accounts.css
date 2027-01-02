@@ -5,7 +5,7 @@
   color: #999; cursor: pointer;
 }
 #bc-acct .bc-acct-btn:hover, #bc-acct .bc-acct-btn.bc-open { color: #fff; }
-#bc-acct .bc-acct-btn:focus-visible { outline: 2px solid var(--bc-accent, #f50); outline-offset: -4px; }
+#bc-acct .bc-acct-btn:focus-visible { outline: 2px solid var(--u-acc); outline-offset: -4px; }
 #bc-acct .bc-acct-menu {
   position: absolute; top: 46px; right: 0; z-index: 2147483001; width: 260px; padding: 8px 0;
   background: var(--u-bg); color: var(--u-ink); border: 1px solid var(--u-line); border-radius: var(--u-r); box-shadow: var(--u-shadow);
@@ -46,4 +46,4 @@
   color: var(--u-sub) !important; background: transparent !important; cursor: pointer !important;
 }
 #bc-acct .bc-x:hover { color: var(--u-ink) !important; background: rgba(255,80,80,.25) !important; border-color: rgba(255,80,80,.6) !important; }
-#bc-acct .bc-x:focus-visible { outline: 2px solid var(--bc-accent, #f50) !important; outline-offset: 1px; }
+#bc-acct .bc-x:focus-visible { outline: 2px solid var(--u-acc) !important; outline-offset: 1px; }

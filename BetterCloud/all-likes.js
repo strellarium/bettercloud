@@ -38,7 +38,7 @@
 
   // 1000 full rows made scrolling crawl (about 8 frames a second). So a row far off screen keeps its place and size, but
   // what's in it is taken out of the page and put back, the very same elements, before you get there.
-  const asleep = new WeakMap();
+  const asleep = new WeakMap(), missed = new WeakMap();    // missed: waveforms that slept through a window resize
   let list = null, finding = false;                 // Ctrl+F only finds what is on the page, so it wakes every row
   function wake(row) {
     const box = asleep.get(row);
@@ -47,6 +47,10 @@
     row.style.height = row.style.boxSizing = "";
     const inner = row.firstElementChild;            // drawn again meanwhile? then that one is newer
     if (inner && !inner.firstChild) inner.append(box);
+    for (const c of row.getElementsByTagName("canvas")) {
+      const v = missed.get(c);
+      if (v) { missed.delete(c); try { if (!v.disposed) { v.initCanvasDimensions(); v.onCanvasResize(); } } catch (_) {} }
+    }
   }
   const eye = new IntersectionObserver((seen) => {
     for (const e of seen) {
@@ -71,11 +75,25 @@
     finding = false;
     for (const row of list.children) { eye.unobserve(row); eye.observe(row); }
   }, true);
+  // A waveform that is measured while its row is asleep would come out 0 wide and stay blank, so that waits until it wakes.
+  let waves = false;
+  function keepWaves() {
+    for (const k in req.c) {
+      let p = null;
+      try { p = req.c[k].exports.prototype; } catch (_) {}
+      if (!p || !Object.prototype.hasOwnProperty.call(p, "initCanvasDimensions")) continue;
+      const size = p.initCanvasDimensions;
+      p.initCanvasDimensions = function () { if (this.el && this.el.width && !this.el.isConnected) missed.set(this.el, this); else return size.apply(this, arguments); };
+      waves = true;
+      return;
+    }
+  }
   const watched = new WeakSet();
   function watch(v) {
     const rows = v.getListElement().children();
     list = v.getListElement()[0];
     if (rows.length < 100) return;                  // a short list is quick enough as it is
+    if (!waves) keepWaves();
     for (let i = rows.length - 1; i >= 0 && !watched.has(rows[i]); i--) { watched.add(rows[i]); eye.observe(rows[i]); }
   }
 
