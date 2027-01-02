@@ -10,6 +10,23 @@
   let touched = 0;                                  // last time the page was scrolled, clicked or typed in
   for (const t of ["wheel", "pointerdown", "keydown", "touchmove"]) addEventListener(t, () => { touched = performance.now(); }, { passive: true, capture: true });
   const inUse = () => performance.now() - touched < 600;
+  // Loading keeps the page so busy that a song took 4-7 s to start, which looked like play didn't work. So it stops
+  // after a press and while a song is starting, until the sound really runs.
+  let player = null, pressed = -1e4, song = null, since = 0, from = 0;
+  for (const t of ["pointerdown", "keydown"]) addEventListener(t, () => { pressed = performance.now(); }, { passive: true, capture: true });
+  function starting() {
+    const now = performance.now();
+    try {
+      const s = player && player.getCurrentSound();
+      if (s && s.isPlaying()) {
+        const at = s.currentTime();
+        if (s !== song) { song = s; since = now; from = at; }
+        if (Math.abs(at - from) < 50 && now - since < 8000) return true;
+      } else song = null;
+    } catch (_) {}
+    return now - pressed < 700;
+  }
+  const stepAside = async () => { while (starting()) await wait(80); };
   const breathe = () => new Promise((r) => {        // a hidden tab gets no frames, so a timer stands in
     if (inUse() && window.requestIdleCallback) requestIdleCallback(r, { timeout: 250 });
     else if (document.hidden) setTimeout(r, 50);
@@ -17,7 +34,50 @@
   });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const tell = (n, done) => window.postMessage({ __scfx: "likes-all", n, done }, "*");
-  const running = new WeakSet(), finished = new WeakSet();
+  const running = new WeakSet(), finished = new WeakSet(), sizes = new WeakMap();
+
+  // 1000 full rows made scrolling crawl (about 8 frames a second). So a row far off screen keeps its place and size, but
+  // what's in it is taken out of the page and put back, the very same elements, before you get there.
+  const asleep = new WeakMap();
+  let list = null, finding = false;                 // Ctrl+F only finds what is on the page, so it wakes every row
+  function wake(row) {
+    const box = asleep.get(row);
+    if (!box) return;
+    asleep.delete(row);
+    row.style.height = row.style.boxSizing = "";
+    const inner = row.firstElementChild;            // drawn again meanwhile? then that one is newer
+    if (inner && !inner.firstChild) inner.append(box);
+  }
+  const eye = new IntersectionObserver((seen) => {
+    for (const e of seen) {
+      const row = e.target, box = asleep.get(row);
+      if (e.isIntersecting || !row.isConnected) wake(row);
+      else if (!box && !finding && row.firstElementChild && e.boundingClientRect.height && !row.contains(document.activeElement) && !row.classList.contains("bc-ai-row")) {
+        const keep = document.createDocumentFragment();
+        row.style.boxSizing = "border-box";
+        row.style.height = e.boundingClientRect.height + "px";
+        keep.append(...row.firstElementChild.childNodes);   // not the child itself: SoundCloud looks rows up through its parent
+        asleep.set(row, keep);
+      }
+    }
+  }, { rootMargin: "1500px 0px" });
+  addEventListener("keydown", (e) => {
+    if (!list || finding || !((e.ctrlKey || e.metaKey) && e.code === "KeyF" || e.code === "F3")) return;
+    finding = true;
+    for (const row of list.children) wake(row);
+  }, true);
+  addEventListener("pointerdown", () => {
+    if (!finding) return;
+    finding = false;
+    for (const row of list.children) { eye.unobserve(row); eye.observe(row); }
+  }, true);
+  const watched = new WeakSet();
+  function watch(v) {
+    const rows = v.getListElement().children();
+    list = v.getListElement()[0];
+    if (rows.length < 100) return;                  // a short list is quick enough as it is
+    for (let i = rows.length - 1; i >= 0 && !watched.has(rows[i]); i--) { watched.add(rows[i]); eye.observe(rows[i]); }
+  }
 
   const wanted = (v) => onLikes() && !v.disposed && v.collection && v.options && v.options.fullPageList && !v.options.maxDisplay
     && v.$el && v.$el[0] && v.$el[0].isConnected && !v.$el[0].closest(".header, .playControls, .sidebarModule, .modal");
@@ -30,6 +90,8 @@
         if (typeof source.next_href === "string") source.next_href = source.next_href.replace(/([?&]limit=)\d+/, "$1" + PAGE);
         c.setLimit(PAGE);
         const n = c.length;
+        await stepAside();
+        if (!wanted(v)) return;
         try { await new Promise((ok, no) => c.fetchUntilResults({ remove: false }).then(ok, no)); }
         catch (_) { if (++fails > 2) return; await wait(4000 * fails); continue; }
         if (c.length === n && !c.isFullyPopulated() && ++fails > 2) return;
@@ -39,12 +101,14 @@
   }
 
   async function drawRest(v, state) {
-    let step = 2;
+    let step = 2, size = sizes.get(v) || 0;
     while (wanted(v)) {
       const total = v.getModelsToRender().length, n = v.getLength();
       if (n >= total) { if (state.fetched) return true; await wait(100); continue; }
       const first = v.getListElement().children()[0];
-      if (first && n * (first.getElementsByTagName("*").length + 1) > MAX_NODES) return false;
+      if (first) sizes.set(v, size = Math.max(size, first.getElementsByTagName("*").length + 1));   // it may be asleep now
+      if (n * size > MAX_NODES) return false;
+      await stepAside();
       await breathe();
       if (!wanted(v)) return false;
       const t = performance.now();
@@ -81,6 +145,11 @@
     if (!Array.isArray(window.webpackJsonp)) return false;
     if (!req) window.webpackJsonp.push([[id], { [id]: (m, e, r) => { req = r; } }, [[id]]]);
     if (!req || !req.c) return false;
+    for (const k in req.c) {                        // the play manager, for starting()
+      let x = null;
+      try { x = req.c[k].exports; } catch (_) {}
+      if (x && typeof x === "object" && typeof x.toggleShuffle === "function" && typeof x.getCurrentSound === "function") { player = x; break; }
+    }
     for (const k in req.c) {
       let p = null;
       try { p = req.c[k].exports.prototype; } catch (_) {}
@@ -89,6 +158,12 @@
       p.getScrollableContainer = function () {
         if (onLikes() && !running.has(this) && wanted(this)) setTimeout(run, 0, this);
         return own.apply(this, arguments);
+      };
+      const show = p.setDisplayedItems;
+      p.setDisplayedItems = function () {
+        const r = show.apply(this, arguments);
+        try { if (wanted(this)) watch(this); } catch (_) {}
+        return r;
       };
       window.dispatchEvent(new Event("scroll"));    // a list that is already on the page checks again
       return true;
